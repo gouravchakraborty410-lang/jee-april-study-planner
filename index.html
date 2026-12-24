@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEE Main 2027 April Attempt — Study Planner</title>
+  <meta name="description" content="A focused, NTA-aligned JEE Main 2027 Session 2 (April Attempt) study planner with PCM syllabus tracking, daily/weekly scheduling, 300-mark CBT mock scoring (+4/-1), mistake notebook, and 180-minute exam timer." />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f5f7fa;
+      --content: #eaeff5;
+      --card: #ffffff;
+      --sidebar: #eef2f7;
+      --border: #d3dce6;
+      --card-border: #e3e9f0;
+      --foreground: #141c24;
+      --muted-foreground: #536373;
+      --placeholder: #7a8a99;
+      --code-foreground: #144d78;
+      --primary: #1b5c8c;
+      --primary-foreground: #ffffff;
+      --secondary: #e6ecf2;
+      --secondary-foreground: #1a2836;
+      --accent: #dceaf7;
+      --link: #165d91;
+      --success: #157a4c;
+      --warning: #b4690e;
+      --error: #c23b3b;
+      --chart-1: #2563eb;
+      --chart-2: #c26d18;
+      --chart-3: #0f766e;
+      --chart-4: #be123c;
+      --chart-5: #475569;
+      --chart-6: #64748b;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --background: #0f1419;
+        --content: #19212a;
+        --card: #141b22;
+        --sidebar: #11171e;
+        --border: #283442;
+        --card-border: #202a36;
+        --foreground: #ebf1f7;
+        --muted-foreground: #92a3b5;
+        --placeholder: #68788a;
+        --code-foreground: #7dd3fc;
+        --primary: #38bdf8;
+        --primary-foreground: #071926;
+        --secondary: #1d2732;
+        --secondary-foreground: #e3ebf3;
+        --accent: #152d40;
+        --link: #60c9fa;
+        --success: #34c283;
+        --warning: #f0a846;
+        --error: #f06a6a;
+        --chart-1: #60a5fa;
+        --chart-2: #f59e0b;
+        --chart-3: #2dd4bf;
+        --chart-4: #fb7185;
+        --chart-5: #94a3b8;
+        --chart-6: #cbd5e1;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #0f1419;
+      --content: #19212a;
+      --card: #141b22;
+      --sidebar: #11171e;
+      --border: #283442;
+      --card-border: #202a36;
+      --foreground: #ebf1f7;
+      --muted-foreground: #92a3b5;
+      --placeholder: #68788a;
+      --code-foreground: #7dd3fc;
+      --primary: #38bdf8;
+      --primary-foreground: #071926;
+      --secondary: #1d2732;
+      --secondary-foreground: #e3ebf3;
+      --accent: #152d40;
+      --link: #60c9fa;
+      --success: #34c283;
+      --warning: #f0a846;
+      --error: #f06a6a;
+      --chart-1: #60a5fa;
+      --chart-2: #f59e0b;
+      --chart-3: #2dd4bf;
+      --chart-4: #fb7185;
+      --chart-5: #94a3b8;
+      --chart-6: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Subject accent helpers using injected chart tokens */
+    .subj-physics { --subj: var(--chart-1); }
+    .subj-chemistry { --subj: var(--chart-2); }
+    .subj-mathematics { --subj: var(--chart-3); }
+    .subj-fullmock { --subj: var(--chart-5); }
+
+    .header-glass {
+      background-color: color-mix(in srgb, var(--background) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .table-row-hover:hover {
+      background-color: color-mix(in srgb, var(--content) 55%, transparent);
+    }
+    .error-bar {
+      background-color: color-mix(in srgb, var(--error) 82%, transparent);
+    }
+    .subj-badge {
+      color: var(--subj);
+      background-color: color-mix(in srgb, var(--subj) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--subj) 28%, transparent);
+    }
+    .subj-dot { background-color: var(--subj); }
+    .subj-bar {
+      background-color: var(--subj);
+      transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .status-pill-success {
+      color: var(--success);
+      background-color: color-mix(in srgb, var(--success) 13%, transparent);
+      border: 1px solid color-mix(in srgb, var(--success) 26%, transparent);
+    }
+    .status-pill-warning {
+      color: var(--warning);
+      background-color: color-mix(in srgb, var(--warning) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--warning) 28%, transparent);
+    }
+    .status-pill-error {
+      color: var(--error);
+      background-color: color-mix(in srgb, var(--error) 13%, transparent);
+      border: 1px solid color-mix(in srgb, var(--error) 26%, transparent);
+    }
+    .status-pill-muted {
+      color: var(--muted-foreground);
+      background-color: color-mix(in srgb, var(--muted-foreground) 10%, transparent);
+      border: 1px solid var(--border);
+    }
+    .surface-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .surface-subtle {
+      background-color: color-mix(in srgb, var(--card) 60%, var(--content));
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+    }
+    .nav-tab {
+      position: relative;
+      transition: color 160ms ease, background-color 160ms ease;
+      white-space: nowrap;
+    }
+    .nav-tab[aria-selected="true"] {
+      color: var(--foreground);
+      font-weight: 600;
+    }
+    .nav-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: -1px;
+      height: 2px;
+      border-radius: 999px;
+      background-color: var(--primary);
+    }
+    .nav-tab[aria-selected="false"] { color: var(--muted-foreground); }
+    .nav-tab[aria-selected="false"]:hover {
+      color: var(--foreground);
+      background-color: color-mix(in srgb, var(--foreground) 4%, transparent);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      transition: opacity 150ms ease, transform 120ms ease;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--border);
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+    .btn-secondary:hover {
+      background-color: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+    }
+    .btn-secondary:active { transform: scale(0.98); }
+    .btn-ghost {
+      color: var(--muted-foreground);
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+    .btn-ghost:hover {
+      color: var(--foreground);
+      background-color: color-mix(in srgb, var(--foreground) 6%, transparent);
+    }
+    .form-input {
+      background-color: var(--background);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .form-input::placeholder { color: var(--placeholder); }
+    .filter-chip {
+      border: 1px solid var(--border);
+      color: var(--muted-foreground);
+      background-color: transparent;
+      transition: all 140ms ease;
+      white-space: nowrap;
+    }
+    .filter-chip:hover {
+      color: var(--foreground);
+      background-color: color-mix(in srgb, var(--foreground) 4%, transparent);
+    }
+    .filter-chip[data-active="true"] {
+      color: var(--primary-foreground);
+      background-color: var(--primary);
+      border-color: var(--primary);
+      font-weight: 500;
+    }
+    .jee-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border);
+      background-color: var(--background);
+      cursor: pointer;
+      display: inline-grid;
+      place-content: center;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .jee-check:hover { border-color: var(--primary); }
+    .jee-check:checked {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+    .jee-check:checked::after {
+      content: "";
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid var(--primary-foreground);
+      border-bottom: 2px solid var(--primary-foreground);
+      transform: rotate(-45deg) translate(0.5px, -0.5px);
+    }
+    .jee-check:focus-visible {
+      outline: 2px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      outline-offset: 2px;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .panel-animate { animation: fadeSlideIn 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .modal-backdrop {
+      background-color: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(3px);
+    }
+    .modal-panel {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      animation: fadeSlideIn 190ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .toast-banner {
+      background-color: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+      animation: fadeSlideIn 180ms ease;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] min-h-full">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] header-glass">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3.5 pb-0">
+      <div class="flex flex-wrap items-start sm:items-center justify-between gap-3 pb-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)] leading-tight">
+              JEE Main Study Planner
+            </h1>
+            <button id="btn-edit-exam-top" type="button" class="text-xs px-2 py-0.5 rounded-md status-pill-muted hover:text-[var(--foreground)] transition-colors cursor-pointer tabular-nums" title="Click to change shift date or target score">
+              <span id="header-exam-label">April 2027 Attempt</span>
+            </button>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            75 Compulsory Qs · 300 Marks · +4 / −1 (MCQ &amp; Numerical) · 180 min CBT
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <div class="flex items-center gap-3 px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+            <div class="text-right sm:text-left">
+              <div class="text-xs text-[var(--muted-foreground)] leading-none">Countdown</div>
+              <div id="header-countdown" class="text-sm font-semibold tabular-nums leading-tight mt-0.5">— days</div>
+            </div>
+            <div class="h-6 w-px bg-[var(--border)]"></div>
+            <div>
+              <div class="text-xs text-[var(--muted-foreground)] leading-none">Target</div>
+              <div id="header-target" class="text-sm font-semibold tabular-nums leading-tight mt-0.5">240/300</div>
+            </div>
+          </div>
+
+          <button id="btn-theme-toggle" type="button" class="btn-secondary inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-2 rounded-lg cursor-pointer" aria-label="Toggle light or dark theme" title="Toggle theme">
+            <span id="theme-toggle-label">Theme</span>
+          </button>
+
+          <button id="btn-open-settings" type="button" class="btn-secondary inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg cursor-pointer" aria-label="Settings and backup">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span class="hidden sm:inline">Settings</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Planner sections" class="flex items-center gap-1 overflow-x-auto no-scrollbar -mx-1 px-1" role="tablist">
+        <button id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" data-tab="overview" class="nav-tab text-xs sm:text-sm px-3 py-2.5 rounded-t-md cursor-pointer inline-flex items-center gap-1.5">Overview</button>
+        <button id="tab-syllabus" role="tab" aria-selected="false" aria-controls="panel-syllabus" data-tab="syllabus" class="nav-tab text-xs sm:text-sm px-3 py-2.5 rounded-t-md cursor-pointer inline-flex items-center gap-1.5">
+          Syllabus
+          <span id="tab-syllabus-badge" class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)] tabular-nums">0%</span>
+        </button>
+        <button id="tab-planner" role="tab" aria-selected="false" aria-controls="panel-planner" data-tab="planner" class="nav-tab text-xs sm:text-sm px-3 py-2.5 rounded-t-md cursor-pointer inline-flex items-center gap-1.5">
+          Schedule
+          <span id="tab-planner-badge" class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)] tabular-nums">0</span>
+        </button>
+        <button id="tab-mocks" role="tab" aria-selected="false" aria-controls="panel-mocks" data-tab="mocks" class="nav-tab text-xs sm:text-sm px-3 py-2.5 rounded-t-md cursor-pointer inline-flex items-center gap-1.5">Mock Tests</button>
+        <button id="tab-timer" role="tab" aria-selected="false" aria-controls="panel-timer" data-tab="timer" class="nav-tab text-xs sm:text-sm px-3 py-2.5 rounded-t-md cursor-pointer inline-flex items-center gap-1.5">
+          CBT Timer
+          <span id="tab-timer-live" class="hidden text-xs px-1.5 py-0.5 rounded status-pill-success tabular-nums"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+
+    <!-- Sample data banner -->
+    <div id="sample-banner" class="hidden flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs">
+      <p class="text-[var(--muted-foreground)]">
+        Showing sample mid-preparation progress so you can explore every tracker and chart right away.
+      </p>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-banner-fresh" type="button" class="text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">Start fresh (0%)</button>
+        <span class="text-[var(--border)]">·</span>
+        <button id="btn-banner-dismiss" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Dismiss</button>
+      </div>
+    </div>
+
+    <!-- ===================== TAB 1: OVERVIEW ===================== -->
+    <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" class="space-y-5 panel-animate">
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="surface-card p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">Overall Syllabus</div>
+          <div class="flex items-baseline justify-between gap-2 mt-1.5">
+            <span id="kpi-syllabus-pct" class="text-2xl font-semibold tabular-nums tracking-tight">0%</span>
+            <span id="kpi-syllabus-sub" class="text-xs text-[var(--muted-foreground)] tabular-nums">0/74 done</span>
+          </div>
+          <div class="mt-3 h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+            <div id="kpi-syllabus-bar" class="h-full rounded-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="surface-card p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">Today's Focus Time</div>
+          <div class="flex items-baseline justify-between gap-2 mt-1.5">
+            <span id="kpi-hours-val" class="text-2xl font-semibold tabular-nums tracking-tight">0.0h</span>
+            <span id="kpi-hours-target" class="text-xs text-[var(--muted-foreground)] tabular-nums">/ 8h goal</span>
+          </div>
+          <div class="mt-3 h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+            <div id="kpi-hours-bar" class="h-full rounded-full bg-[var(--success)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="surface-card p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">Latest Mock Score</div>
+          <div class="flex items-baseline justify-between gap-2 mt-1.5">
+            <span id="kpi-mock-val" class="text-2xl font-semibold tabular-nums tracking-tight">—</span>
+            <span id="kpi-mock-delta" class="text-xs tabular-nums text-[var(--muted-foreground)]">out of 300</span>
+          </div>
+          <div class="mt-3 h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+            <div id="kpi-mock-bar" class="h-full rounded-full bg-[var(--chart-1)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="surface-card p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">Study Streak &amp; Priority</div>
+          <div class="flex items-baseline justify-between gap-2 mt-1.5">
+            <span id="kpi-streak-val" class="text-2xl font-semibold tabular-nums tracking-tight">0d</span>
+            <span id="kpi-due-rev" class="text-xs tabular-nums text-[var(--warning)]">0 priority</span>
+          </div>
+          <div id="kpi-readiness-note" class="text-xs text-[var(--muted-foreground)] mt-2.5 truncate">Est. readiness: —</div>
+        </div>
+      </div>
+
+      <!-- Session 2 Timeline Strip -->
+      <div class="surface-card p-4">
+        <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">JEE Main 2027 Session 2 Milestones</h2>
+          <span class="text-xs text-[var(--muted-foreground)] tabular-nums">Exam window: Apr 2–7, 2027 (Shift 1: 9–12 · Shift 2: 3–6 IST)</span>
+        </div>
+        <div id="april-milestones" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs"></div>
+      </div>
+
+      <!-- Main Two-Column Overview -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+        <div class="surface-card p-4 sm:p-5 lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold tracking-tight">Subject Mastery</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Equal weightage: Physics 100 · Chemistry 100 · Mathematics 100</p>
+            </div>
+            <button type="button" data-goto-tab="syllabus" class="text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">Open syllabus →</button>
+          </div>
+          <div id="overview-subject-bars" class="space-y-4 pt-1"></div>
+          <div class="pt-3 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+            <div class="flex items-center gap-3 flex-wrap">
+              <span>Stages:</span>
+              <span class="text-[var(--foreground)] font-medium">Concepts</span>
+              <span>·</span>
+              <span class="text-[var(--foreground)] font-medium">Shift PYQs</span>
+              <span>·</span>
+              <span class="text-[var(--foreground)] font-medium">Revision</span>
+            </div>
+            <div id="overview-class-split" class="tabular-nums"></div>
+          </div>
+        </div>
+
+        <div class="surface-card p-4 sm:p-5 lg:col-span-5 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold tracking-tight">Today's Study Plan</h2>
+              <p id="overview-today-label" class="text-xs text-[var(--muted-foreground)]"></p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-overview-autoplan" type="button" class="btn-secondary text-xs font-medium px-2.5 py-1.5 rounded-lg cursor-pointer">Auto-plan</button>
+              <button type="button" data-goto-tab="planner" class="text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">Schedule →</button>
+            </div>
+          </div>
+          <div id="overview-today-tasks" class="space-y-2 flex-1"></div>
+        </div>
+      </div>
+
+      <!-- Second Row: Priority Queue & Mini Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+        <div class="surface-card p-4 sm:p-5 lg:col-span-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold tracking-tight">Priority Focus Queue</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Chapters overdue for spaced revision or flagged Weak</p>
+            </div>
+            <span id="priority-queue-count" class="text-xs px-2 py-0.5 rounded-md status-pill-muted tabular-nums">0</span>
+          </div>
+          <div id="overview-priority-queue" class="space-y-2"></div>
+        </div>
+
+        <div class="surface-card p-4 sm:p-5 lg:col-span-6 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold tracking-tight">Mock Score Trajectory</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Recent Paper 1 CBT mocks (/300)</p>
+            </div>
+            <button type="button" data-goto-tab="mocks" class="text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">Log mock →</button>
+          </div>
+          <div id="overview-mini-chart" class="w-full overflow-x-auto"></div>
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--card-border)]">
+            <button type="button" data-action="quick-add-task" class="btn-secondary text-xs font-medium py-2 px-2 rounded-lg cursor-pointer text-center">+ Add Task</button>
+            <button type="button" data-action="quick-log-mock" class="btn-secondary text-xs font-medium py-2 px-2 rounded-lg cursor-pointer text-center">+ Log Mock</button>
+            <button type="button" data-goto-tab="timer" class="btn-primary text-xs font-medium py-2 px-2 rounded-lg cursor-pointer text-center">Start CBT Timer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: SYLLABUS ===================== -->
+    <section id="panel-syllabus" role="tabpanel" aria-labelledby="tab-syllabus" class="hidden space-y-4 panel-animate">
+      <div class="surface-card p-4 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex-1 min-w-[200px]">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="syllabus-search" type="search" placeholder="Search chapter or unit (e.g., Matrices, Integration, Optics, GOC)..." class="form-input w-full pl-9 pr-3 py-2 text-xs sm:text-sm" />
+          </div>
+          <button id="btn-toggle-syllabus-filters" type="button" class="btn-secondary sm:hidden text-xs font-medium px-3 py-2 rounded-lg cursor-pointer inline-flex items-center gap-1.5">
+            Filters
+            <span id="mobile-filter-count" class="hidden px-1.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-xs tabular-nums"></span>
+          </button>
+          <button id="btn-clear-syllabus-filters" type="button" class="btn-ghost text-xs px-2.5 py-2 rounded-lg cursor-pointer">Clear</button>
+        </div>
+
+        <div id="syllabus-filters-drawer" class="hidden sm:flex flex-col gap-2.5 pt-1 border-t border-[var(--card-border)]">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" role="group" aria-label="Filter by subject">
+            <span class="text-xs text-[var(--muted-foreground)] mr-1 shrink-0">Subject:</span>
+            <button type="button" class="filter-chip text-xs px-2.5 py-1 rounded-full cursor-pointer" data-filter-subject="All" data-active="true">All (74)</button>
+            <button type="button" class="filter-chip text-xs px-2.5 py-1 rounded-full cursor-pointer" data-filter-subject="Physics" data-active="false">Physics</button>
+            <button type="button" class="filter-chip text-xs px-2.5 py-1 rounded-full cursor-pointer" data-filter-subject="Chemistry" data-active="false">Chemistry</button>
+            <button type="button" class="filter-chip text-xs px-2.5 py-1 rounded-full cursor-pointer" data-filter-subject="Mathematics" data-active="false">Mathematics</button>
+          </div>
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 text-xs">
+            <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+              <span>Class</span>
+              <select id="filter-class" class="form-input text-xs py-1 px-2 flex-1 sm:flex-none">
+                <option value="All">All</option>
+                <option value="11">Class 11</option>
+                <option value="12">Class 12</option>
+              </select>
+            </label>
+            <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+              <span>Weightage</span>
+              <select id="filter-weight" class="form-input text-xs py-1 px-2 flex-1 sm:flex-none">
+                <option value="All">All</option>
+                <option value="High">High Yield</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </label>
+            <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+              <span>Progress</span>
+              <select id="filter-status" class="form-input text-xs py-1 px-2 flex-1 sm:flex-none">
+                <option value="All">All</option>
+                <option value="not_started">Not Started</option>
+                <option value="in_progress">In Progress</option>
+                <option value="completed">All 3 Checked</option>
+                <option value="due_revision">Due for Revision</option>
+              </select>
+            </label>
+            <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+              <span>Confidence</span>
+              <select id="filter-confidence" class="form-input text-xs py-1 px-2 flex-1 sm:flex-none">
+                <option value="All">All</option>
+                <option value="weak">Weak</option>
+                <option value="moderate">Moderate</option>
+                <option value="strong">Strong</option>
+                <option value="none">Unrated</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] text-xs">
+          <div id="syllabus-summary-text" class="text-[var(--muted-foreground)] tabular-nums"></div>
+          <div class="flex items-center gap-3 tabular-nums">
+            <span id="syllabus-stage-concepts" class="text-[var(--muted-foreground)]">Concepts: 0%</span>
+            <span id="syllabus-stage-pyq" class="text-[var(--muted-foreground)]">PYQs: 0%</span>
+            <span id="syllabus-stage-rev" class="text-[var(--muted-foreground)]">Rev: 0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop Table -->
+      <div class="hidden md:block surface-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] bg-[var(--content)] text-xs text-[var(--muted-foreground)] font-medium">
+                <th class="py-2.5 px-4">Chapter</th>
+                <th class="py-2.5 px-2 whitespace-nowrap">Class</th>
+                <th class="py-2.5 px-2 whitespace-nowrap">Yield</th>
+                <th class="py-2.5 px-2 text-center whitespace-nowrap">Concepts</th>
+                <th class="py-2.5 px-2 text-center whitespace-nowrap">PYQs</th>
+                <th class="py-2.5 px-2 text-center whitespace-nowrap">Rev.</th>
+                <th class="py-2.5 px-2 whitespace-nowrap">Confidence</th>
+                <th class="py-2.5 px-4 text-right whitespace-nowrap">Notes / Plan</th>
+              </tr>
+            </thead>
+            <tbody id="syllabus-table-body" class="divide-y divide-[var(--card-border)] text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Mobile Card View -->
+      <div id="syllabus-mobile-list" class="md:hidden space-y-2.5"></div>
+
+      <p class="text-xs text-[var(--muted-foreground)] px-1">
+        Aligned to the rationalized NTA JEE Main 2027 Paper 1 syllabus (29 Physics incl. Experimental Skills, 21 Chemistry incl. Practical Chemistry, 24 Maths across all 14 NTA units). Deleted chapters (Mathematical Reasoning, Mathematical Induction, Linear Programming, Communication Systems, Solid State, Surface Chemistry, s-Block, Metallurgy, Polymers, Everyday Life) are excluded.
+      </p>
+    </section>
+
+    <!-- ===================== TAB 3: SCHEDULE / PLANNER ===================== -->
+    <section id="panel-planner" role="tabpanel" aria-labelledby="tab-planner" class="hidden space-y-4 panel-animate">
+      <div class="surface-card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="inline-flex p-0.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <button id="btn-view-daily" type="button" class="text-xs font-medium px-3 py-1.5 rounded-md cursor-pointer transition-colors">Daily</button>
+            <button id="btn-view-weekly" type="button" class="text-xs font-medium px-3 py-1.5 rounded-md cursor-pointer transition-colors">Weekly</button>
+          </div>
+          <div class="flex items-center gap-1">
+            <button id="btn-date-prev" type="button" class="btn-secondary p-1.5 rounded-lg cursor-pointer" aria-label="Previous day or week">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <input id="planner-date-input" type="date" class="form-input text-xs px-2.5 py-1.5 tabular-nums" aria-label="Selected date" />
+            <button id="btn-date-next" type="button" class="btn-secondary p-1.5 rounded-lg cursor-pointer" aria-label="Next day or week">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <button id="btn-date-today" type="button" class="btn-ghost text-xs font-medium px-2.5 py-1.5 rounded-lg cursor-pointer">Today</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-planner-autoplan" type="button" class="btn-secondary text-xs font-medium px-3 py-2 rounded-lg cursor-pointer">Auto-plan Day</button>
+          <button id="btn-open-add-task" type="button" class="btn-primary text-xs font-medium px-3 py-2 rounded-lg cursor-pointer">+ Add Study Block</button>
+        </div>
+      </div>
+
+      <div id="planner-daily-view" class="space-y-4">
+        <div class="surface-card p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="daily-heading" class="text-sm sm:text-base font-semibold tracking-tight">Today</h2>
+            <p id="daily-subheading" class="text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5"></p>
+          </div>
+          <div class="w-full sm:w-56 space-y-1">
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)] tabular-nums">
+              <span>Day progress</span>
+              <span id="daily-pct-text">0%</span>
+            </div>
+            <div class="h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+              <div id="daily-progress-bar" class="h-full rounded-full bg-[var(--success)] transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+        <div id="daily-slots-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div id="planner-weekly-view" class="hidden space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 id="weekly-heading" class="text-sm sm:text-base font-semibold tracking-tight">Week Overview</h2>
+          <span id="weekly-total-hours" class="text-xs text-[var(--muted-foreground)] tabular-nums"></span>
+        </div>
+        <div id="weekly-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 4: MOCK TESTS & MISTAKES ===================== -->
+    <section id="panel-mocks" role="tabpanel" aria-labelledby="tab-mocks" class="hidden space-y-5 panel-animate">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="surface-card p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">Tests Logged</div>
+          <div id="mock-kpi-count" class="text-2xl font-semibold tabular-nums mt-1">0</div>
+          <div id="mock-kpi-best" class="text-xs text-[var(--muted-foreground)] mt-1 tabular-nums">Best: —</div>
+        </div>
+        <div class="surface-card p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">Average Score</div>
+          <div id="mock-kpi-avg" class="text-2xl font-semibold tabular-nums mt-1">—</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1 tabular-nums">out of 300 (full tests)</div>
+        </div>
+        <div class="surface-card p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">Overall Accuracy</div>
+          <div id="mock-kpi-acc" class="text-2xl font-semibold tabular-nums mt-1">—</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Correct / Attempted</div>
+        </div>
+        <div class="surface-card p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">Negatives Lost (Avg)</div>
+          <div id="mock-kpi-neg" class="text-2xl font-semibold tabular-nums mt-1 text-[var(--error)]">—</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Marks lost (−1 MCQ &amp; Num.)</div>
+        </div>
+      </div>
+
+      <div class="surface-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold tracking-tight">Performance Trend</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Hover or click any point for PCM breakdown</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="inline-flex p-0.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+              <button id="btn-chart-total" type="button" class="text-xs font-medium px-2.5 py-1 rounded-md cursor-pointer">Total /300</button>
+              <button id="btn-chart-subjects" type="button" class="text-xs font-medium px-2.5 py-1 rounded-md cursor-pointer">By Subject</button>
+            </div>
+            <button id="btn-open-log-mock" type="button" class="btn-primary text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer">+ Log Mock Test</button>
+          </div>
+        </div>
+        <div id="mocks-main-chart" class="w-full overflow-x-auto"></div>
+        <div id="mocks-chart-legend" class="flex flex-wrap items-center gap-4 text-xs text-[var(--muted-foreground)] pt-1"></div>
+      </div>
+
+      <div class="surface-card overflow-hidden">
+        <div class="p-4 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-semibold tracking-tight">Test History</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">Paper 1: 20 MCQ + 5 Numerical/subj · +4 correct · −1 wrong</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] bg-[var(--content)] text-xs text-[var(--muted-foreground)] font-medium">
+                <th class="py-2.5 px-4">Test &amp; Date</th>
+                <th class="py-2.5 px-2 text-right">Physics</th>
+                <th class="py-2.5 px-2 text-right">Chemistry</th>
+                <th class="py-2.5 px-2 text-right">Maths</th>
+                <th class="py-2.5 px-2 text-right">Total</th>
+                <th class="py-2.5 px-2 text-right">Accuracy</th>
+                <th class="py-2.5 px-2 text-right">Neg.</th>
+                <th class="py-2.5 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="mocks-table-body" class="divide-y divide-[var(--card-border)] text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+        <div class="surface-card p-4 sm:p-5 lg:col-span-4 space-y-3">
+          <h2 class="text-sm sm:text-base font-semibold tracking-tight">Error Breakdown</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Pinpoint where marks leak in CBT shifts</p>
+          <div id="mistake-breakdown-bars" class="space-y-3 pt-1"></div>
+        </div>
+        <div class="surface-card p-4 sm:p-5 lg:col-span-8 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold tracking-tight">Mistake Notebook</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Track missed conditions, rounding slips, and tricky PYQ patterns</p>
+            </div>
+            <button id="btn-open-add-mistake" type="button" class="btn-secondary text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer">+ Log Mistake</button>
+          </div>
+          <div id="mistake-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 5: CBT FOCUS TIMER ===================== -->
+    <section id="panel-timer" role="tabpanel" aria-labelledby="tab-timer" class="hidden space-y-5 panel-animate">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+        <div class="surface-card p-5 sm:p-6 lg:col-span-7 flex flex-col items-center gap-5">
+          <div class="flex flex-wrap justify-center gap-1.5" role="group" aria-label="Timer presets">
+            <button type="button" class="filter-chip text-xs px-3 py-1.5 rounded-full cursor-pointer" data-timer-mode="pomodoro" data-active="true">Pomodoro 25/5</button>
+            <button type="button" class="filter-chip text-xs px-3 py-1.5 rounded-full cursor-pointer" data-timer-mode="deep" data-active="false">Deep Work 50/10</button>
+            <button type="button" class="filter-chip text-xs px-3 py-1.5 rounded-full cursor-pointer" data-timer-mode="drill" data-active="false">Maths Drill 60m</button>
+            <button type="button" class="filter-chip text-xs px-3 py-1.5 rounded-full cursor-pointer" data-timer-mode="mock" data-active="false">JEE Mock 180m</button>
+            <button type="button" class="filter-chip text-xs px-3 py-1.5 rounded-full cursor-pointer" data-timer-mode="custom" data-active="false">Custom</button>
+          </div>
+
+          <div id="timer-custom-row" class="hidden items-center gap-2 text-xs">
+            <label for="timer-custom-min" class="text-[var(--muted-foreground)]">Duration (min):</label>
+            <input id="timer-custom-min" type="number" min="1" max="360" value="45" class="form-input w-20 px-2.5 py-1 text-xs tabular-nums" />
+            <button id="btn-apply-custom-timer" type="button" class="btn-secondary text-xs px-2.5 py-1 rounded-lg cursor-pointer">Apply</button>
+          </div>
+
+          <div class="relative flex items-center justify-center">
+            <svg width="248" height="248" viewBox="0 0 248 248" aria-hidden="true">
+              <circle cx="124" cy="124" r="108" fill="none" stroke="var(--content)" stroke-width="10"></circle>
+              <circle id="timer-ring-progress" cx="124" cy="124" r="108" fill="none" stroke="var(--primary)" stroke-width="10" stroke-linecap="round"
+                transform="rotate(-90 124 124)" stroke-dasharray="678.58" stroke-dashoffset="0" style="transition: stroke-dashoffset 400ms linear, stroke 200ms ease;"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+              <span id="timer-phase-label" class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Focus Session</span>
+              <span id="timer-display" class="text-4xl sm:text-5xl font-semibold tabular-nums tracking-tight mt-1">25:00</span>
+              <span id="timer-pacer-label" class="text-xs text-[var(--muted-foreground)] mt-2 tabular-nums">Target: —</span>
+            </div>
+          </div>
+
+          <div class="w-full max-w-md grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="space-y-1">
+              <span class="text-xs text-[var(--muted-foreground)]">Subject</span>
+              <select id="timer-subject" class="form-input w-full text-xs py-2 px-2.5">
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Full Mock">Full Mock (PCM)</option>
+              </select>
+            </label>
+            <label class="space-y-1">
+              <span class="text-xs text-[var(--muted-foreground)]">Chapter / Label (optional)</span>
+              <input id="timer-label" type="text" placeholder="e.g., Definite Integration 2025 PYQs" class="form-input w-full text-xs py-2 px-2.5" />
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button id="btn-timer-start" type="button" class="btn-primary text-sm font-medium px-6 py-2.5 rounded-xl cursor-pointer min-w-[116px]">Start</button>
+            <button id="btn-timer-reset" type="button" class="btn-secondary text-sm font-medium px-4 py-2.5 rounded-xl cursor-pointer">Reset</button>
+            <button id="btn-timer-log-now" type="button" class="btn-secondary text-sm font-medium px-4 py-2.5 rounded-xl cursor-pointer">Save &amp; Log</button>
+            <button id="btn-timer-mute" type="button" class="btn-ghost text-xs font-medium px-3 py-2.5 rounded-xl cursor-pointer" aria-pressed="false">
+              <span id="timer-sound-label">Sound: On</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="surface-card p-5 lg:col-span-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold tracking-tight">Focus Log</h2>
+              <p id="timer-today-total" class="text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5">0 min logged today</p>
+            </div>
+            <button id="btn-manual-log-session" type="button" class="btn-secondary text-xs font-medium px-2.5 py-1.5 rounded-lg cursor-pointer">+ Log Offline</button>
+          </div>
+          <div id="timer-subject-split" class="space-y-2 pb-3 border-b border-[var(--card-border)]"></div>
+          <div id="timer-session-list" class="space-y-2 flex-1"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== MODALS ===================== -->
+
+  <!-- Chapter Notes Modal -->
+  <div id="modal-chapter" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-chapter-title">
+    <div class="modal-panel w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div id="modal-chapter-badges" class="flex items-center gap-1.5 flex-wrap mb-1"></div>
+          <h3 id="modal-chapter-title" class="text-base font-semibold tracking-tight">Chapter</h3>
+          <p id="modal-chapter-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
+        </div>
+        <button type="button" data-close-modal="modal-chapter" class="btn-ghost p-1.5 rounded-lg cursor-pointer" aria-label="Close">✕</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 surface-subtle p-3 text-xs">
+        <label class="flex items-center gap-2 cursor-pointer"><input id="mc-concepts" type="checkbox" class="jee-check" /><span>Concepts</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input id="mc-pyq" type="checkbox" class="jee-check" /><span>PYQs Done</span></label>
+        <label class="flex items-center gap-2 cursor-pointer"><input id="mc-rev" type="checkbox" class="jee-check" /><span>Revised</span></label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <label class="space-y-1">
+          <span class="text-[var(--muted-foreground)]">Confidence Level</span>
+          <select id="mc-confidence" class="form-input w-full py-2 px-2.5 text-xs">
+            <option value="none">Unrated</option>
+            <option value="weak">Weak (Needs focus)</option>
+            <option value="moderate">Moderate</option>
+            <option value="strong">Strong</option>
+          </select>
+        </label>
+        <label class="space-y-1">
+          <span class="text-[var(--muted-foreground)]">Next Spaced Revision Date</span>
+          <input id="mc-next-rev" type="date" class="form-input w-full py-2 px-2.5 text-xs tabular-nums" />
+        </label>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <span class="text-[var(--muted-foreground)] mr-1">Quick schedule:</span>
+        <button type="button" class="filter-chip px-2 py-1 rounded-md cursor-pointer" data-quick-rev="1">+1 day</button>
+        <button type="button" class="filter-chip px-2 py-1 rounded-md cursor-pointer" data-quick-rev="3">+3 days</button>
+        <button type="button" class="filter-chip px-2 py-1 rounded-md cursor-pointer" data-quick-rev="7">+7 days</button>
+        <button type="button" class="filter-chip px-2 py-1 rounded-md cursor-pointer" data-quick-rev="14">+14 days</button>
+        <button type="button" class="filter-chip px-2 py-1 rounded-md cursor-pointer" data-quick-rev="30">+30 days</button>
+      </div>
+
+      <label class="block space-y-1 text-xs">
+        <span class="text-[var(--muted-foreground)]">Key Formulas, Traps &amp; PYQ Notes</span>
+        <textarea id="mc-notes" rows="4" placeholder="e.g., King's rule applications, standard integrals, exceptions in coordination compounds..." class="form-input w-full p-2.5 text-xs resize-y"></textarea>
+      </label>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+        <button id="btn-mc-add-to-today" type="button" class="btn-secondary text-xs font-medium px-3 py-2 rounded-lg cursor-pointer">+ Add to Today's Plan</button>
+        <div class="flex items-center gap-2">
+          <button type="button" data-close-modal="modal-chapter" class="btn-ghost text-xs px-3 py-2 rounded-lg cursor-pointer">Cancel</button>
+          <button id="btn-mc-save" type="button" class="btn-primary text-xs font-medium px-4 py-2 rounded-lg cursor-pointer">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Study Task Modal -->
+  <div id="modal-task" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-task-title">
+    <form id="form-task" class="modal-panel w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-task-title" class="text-base font-semibold tracking-tight">Add Study Block</h3>
+        <button type="button" data-close-modal="modal-task" class="btn-ghost p-1.5 rounded-lg cursor-pointer" aria-label="Close">✕</button>
+      </div>
+      <input id="task-edit-id" type="hidden" />
+      <label class="block space-y-1 text-xs">
+        <span class="text-[var(--muted-foreground)]">Task Title</span>
+        <input id="task-title" type="text" required placeholder="e.g., Definite Integration 2022–2026 PYQs" class="form-input w-full px-3 py-2 text-xs sm:text-sm" />
+      </label>
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <label class="space-y-1">
+          <span class="text-[var(--muted-foreground)]">Date</span>
+          <input id="task-date" type="date" required class="form-input w-full px-2.5 py-2 text-xs tabular-nums" />
+        </label>
+        <label class="space-y-1">
+          <span class="text-[var(--muted-foreground)]">Time Slot</span>
+          <select id="task-slot" class="form-input w-full px-2.5 py-2 text-xs">
+            <option value="Morning">Morning (6–11 AM)</option>
+            <option value="Afternoon">Afternoon (12–4 PM)</option>
+            <option value="Evening">Evening (4–8 PM)</option>
+            <option value="Night">Night (8–11 PM)</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <label class="space-y-1">
+          <span class="text-[var(--muted-foreground)]">Subject</span>
+          <select id="task-subject" class="form-input w-full px-2.5 py-2 text-xs">
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Mathematics">Mathematics</option>
+          </select>
+        </label>
+        <label class="space-y-1">
+          <span class="text-[var(--muted-foreground)]">Activity Type</span>
+          <select id="task-type" class="form-input w-full px-2.5 py-2 text-xs">
+            <option value="PYQs">Shift PYQs</option>
+            <option value="Concepts">Concepts / Notes</option>
+            <option value="Problem Solving">Problem Solving</option>
+            <option value="Revision">Revision</option>
+            <option value="Numerical Drill">Numerical Drill</option>
+            <option value="CBT Mock">CBT Mock Test</option>
+            <option value="Error Analysis">Error Analysis</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <label class="space-y-1">
+          <span class="text-[var(--muted-foreground)]">Duration (hours)</span>
+          <input id="task-duration" type="number" step="0.25" min="0.25" max="8" value="1.5" required class="form-input w-full px-2.5 py-2 text-xs tabular-nums" />
+        </label>
+        <label class="space-y-1">
+          <span class="text-[var(--muted-foreground)]">Priority</span>
+          <select id="task-priority" class="form-input w-full px-2.5 py-2 text-xs">
+            <option value="high">High</option>
+            <option value="normal" selected>Normal</option>
+          </select>
+        </label>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
+        <button type="button" data-close-modal="modal-task" class="btn-ghost text-xs px-3 py-2 rounded-lg cursor-pointer">Cancel</button>
+        <button type="submit" class="btn-primary text-xs font-medium px-4 py-2 rounded-lg cursor-pointer">Save Block</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Log Mock Test Modal -->
+  <div id="modal-mock" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-mock-title">
+    <form id="form-mock" class="modal-panel w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="modal-mock-title" class="text-base font-semibold tracking-tight">Log Paper 1 Mock Test</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Auto-scored at +4 correct / −1 wrong (MCQs &amp; Numericals)</p>
+        </div>
+        <button type="button" data-close-modal="modal-mock" class="btn-ghost p-1.5 rounded-lg cursor-pointer" aria-label="Close">✕</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <label class="space-y-1 sm:col-span-2">
+          <span class="text-[var(--muted-foreground)]">Test Name</span>
+          <input id="mock-name" type="text" required placeholder="e.g., Full Mock #6 (Apr 2026 Shift 1)" class="form-input w-full px-3 py-2 text-xs sm:text-sm" />
+        </label>
+        <label class="space-y-1">
+          <span class="text-[var(--muted-foreground)]">Date</span>
+          <input id="mock-date" type="date" required class="form-input w-full px-2.5 py-2 text-xs tabular-nums" />
+        </label>
+        <label class="space-y-1">
+          <span class="text-[var(--muted-foreground)]">Test Type</span>
+          <select id="mock-type" class="form-input w-full px-2.5 py-2 text-xs">
+            <option value="Full Syllabus">Full Syllabus (300 marks)</option>
+            <option value="Part Test">Part Test</option>
+          </select>
+        </label>
+      </div>
+      <div class="surface-subtle p-3 space-y-2.5">
+        <div class="grid grid-cols-4 gap-2 text-xs text-[var(--muted-foreground)] font-medium">
+          <span>Subject (max 25)</span>
+          <span class="text-center">Correct (+4)</span>
+          <span class="text-center">Wrong (−1)</span>
+          <span class="text-right">Score</span>
+        </div>
+        <div id="mock-subject-inputs" class="space-y-2"></div>
+        <div class="pt-2 border-t border-[var(--card-border)] flex items-center justify-between text-xs font-semibold tabular-nums">
+          <span id="mock-live-summary">Attempted: 0 / 75 · Acc: —</span>
+          <span id="mock-live-total" class="text-base text-[var(--primary)]">0 / 300</span>
+        </div>
+      </div>
+      <p id="mock-error-msg" class="hidden text-xs text-[var(--error)]"></p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" data-close-modal="modal-mock" class="btn-ghost text-xs px-3 py-2 rounded-lg cursor-pointer">Cancel</button>
+        <button type="submit" class="btn-primary text-xs font-medium px-4 py-2 rounded-lg cursor-pointer">Save Test</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Add Mistake Modal -->
+  <div id="modal-mistake" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-mistake-title">
+    <form id="form-mistake" class="modal-panel w-full max-w-md p-5 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-mistake-title" class="text-base font-semibold tracking-tight">Log Mistake</h3>
+        <button type="button" data-close-modal="modal-mistake" class="btn-ghost p-1.5 rounded-lg cursor-pointer" aria-label="Close">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <label class="space-y-1">
+          <span class="text-[var(--muted-foreground)]">Subject</span>
+          <select id="mistake-subject" class="form-input w-full px-2.5 py-2 text-xs">
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Mathematics">Mathematics</option>
+          </select>
+        </label>
+        <label class="space-y-1">
+          <span class="text-[var(--muted-foreground)]">Error Type</span>
+          <select id="mistake-reason" class="form-input w-full px-2.5 py-2 text-xs">
+            <option value="Conceptual Gap">Conceptual Gap</option>
+            <option value="Calculation Slip">Calculation Slip</option>
+            <option value="Silly Reading Error">Silly Reading Error</option>
+            <option value="Formula Forgotten">Formula Forgotten</option>
+            <option value="Time Pressure">Time Pressure</option>
+          </select>
+        </label>
+      </div>
+      <label class="block space-y-1 text-xs">
+        <span class="text-[var(--muted-foreground)]">Chapter / Topic</span>
+        <input id="mistake-topic" type="text" required placeholder="e.g., Definite Integration — forgot modulus split" class="form-input w-full px-3 py-2 text-xs sm:text-sm" />
+      </label>
+      <label class="block space-y-1 text-xs">
+        <span class="text-[var(--muted-foreground)]">Fix / Takeaway</span>
+        <textarea id="mistake-note" rows="3" placeholder="What check or formula prevents this slip in the next CBT shift?" class="form-input w-full p-2.5 text-xs resize-y"></textarea>
+      </label>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
+        <button type="button" data-close-modal="modal-mistake" class="btn-ghost text-xs px-3 py-2 rounded-lg cursor-pointer">Cancel</button>
+        <button type="submit" class="btn-primary text-xs font-medium px-4 py-2 rounded-lg cursor-pointer">Save Mistake</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Log Offline Session Modal -->
+  <div id="modal-session" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-session-title">
+    <form id="form-session" class="modal-panel w-full max-w-sm p-5 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-session-title" class="text-base font-semibold tracking-tight">Log Offline Study Time</h3>
+        <button type="button" data-close-modal="modal-session" class="btn-ghost p-1.5 rounded-lg cursor-pointer" aria-label="Close">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <label class="space-y-1">
+          <span class="text-[var(--muted-foreground)]">Subject</span>
+          <select id="session-subject" class="form-input w-full px-2.5 py-2 text-xs">
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Full Mock">Full Mock (PCM)</option>
+          </select>
+        </label>
+        <label class="space-y-1">
+          <span class="text-[var(--muted-foreground)]">Minutes</span>
+          <input id="session-minutes" type="number" min="5" max="480" value="60" required class="form-input w-full px-2.5 py-2 text-xs tabular-nums" />
+        </label>
+      </div>
+      <label class="block space-y-1 text-xs">
+        <span class="text-[var(--muted-foreground)]">What did you study?</span>
+        <input id="session-label" type="text" placeholder="e.g., Coordinate Geometry PYQ sprint" class="form-input w-full px-3 py-2 text-xs" />
+      </label>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
+        <button type="button" data-close-modal="modal-session" class="btn-ghost text-xs px-3 py-2 rounded-lg cursor-pointer">Cancel</button>
+        <button type="submit" class="btn-primary text-xs font-medium px-4 py-2 rounded-lg cursor-pointer">Add Session</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div id="modal-settings" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
+    <div class="modal-panel w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-settings-title" class="text-base font-semibold tracking-tight">Settings &amp; Backup</h3>
+        <button type="button" data-close-modal="modal-settings" class="btn-ghost p-1.5 rounded-lg cursor-pointer" aria-label="Close">✕</button>
+      </div>
+      <form id="form-settings" class="space-y-3 text-xs">
+        <label class="block space-y-1">
+          <span class="text-[var(--muted-foreground)]">Exam Label</span>
+          <input id="set-exam-label" type="text" required class="form-input w-full px-3 py-2 text-xs sm:text-sm" placeholder="April 2027 Attempt" />
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="space-y-1">
+            <span class="text-[var(--muted-foreground)]">Your Shift Date</span>
+            <input id="set-exam-date" type="date" required class="form-input w-full px-2.5 py-2 text-xs tabular-nums" />
+          </label>
+          <label class="space-y-1">
+            <span class="text-[var(--muted-foreground)]">Target Score (/300)</span>
+            <input id="set-target-score" type="number" min="60" max="300" required class="form-input w-full px-2.5 py-2 text-xs tabular-nums" />
+          </label>
+        </div>
+        <label class="block space-y-1">
+          <span class="text-[var(--muted-foreground)]">Daily Study Target (hours)</span>
+          <input id="set-daily-hours" type="number" min="1" max="16" step="0.5" required class="form-input w-full px-2.5 py-2 text-xs tabular-nums" />
+        </label>
+        <div class="flex justify-end">
+          <button type="submit" class="btn-primary text-xs font-medium px-4 py-2 rounded-lg cursor-pointer">Save Settings</button>
+        </div>
+      </form>
+      <div class="pt-3 border-t border-[var(--card-border)] space-y-2.5">
+        <div class="text-xs font-medium text-[var(--foreground)]">Backup &amp; Restore</div>
+        <p id="storage-status-note" class="text-xs text-[var(--muted-foreground)]">Changes save automatically in your browser. Export JSON to keep an offline copy.</p>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-export-json" type="button" class="btn-secondary text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer">Export JSON</button>
+          <label class="btn-secondary text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer inline-flex items-center">
+            Import JSON
+            <input id="input-import-json" type="file" accept="application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+      <div class="pt-3 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
+        <button id="btn-restore-sample" type="button" class="btn-ghost text-xs px-2.5 py-1.5 rounded-lg cursor-pointer">Load Sample Data</button>
+        <button id="btn-reset-blank" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg status-pill-error cursor-pointer">Reset to Blank (0%)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-root" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] pointer-events-none flex flex-col items-center gap-2"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ------------------------------------------------------------------
+       * 1. NTA Rationalized JEE Main 2027 Paper 1 Syllabus (74 Units)
+       *    Physics: 28 NCERT + Experimental Skills (29)
+       *    Chemistry: 20 NCERT + Practical Chemistry (21)
+       *    Mathematics: 24 chapter-level entries across all 14 NTA units
+       * ------------------------------------------------------------------ */
+      const SYLLABUS = [
+        // PHYSICS — Class 11 (14)
+        { id: "p1", subject: "Physics", cls: 11, unit: "Mechanics", title: "Units and Measurements", weight: "High", estQ: "1–2" },
+        { id: "p2", subject: "Physics", cls: 11, unit: "Mechanics", title: "Motion in a Straight Line", weight: "Medium", estQ: "1" },
+        { id: "p3", subject: "Physics", cls: 11, unit: "Mechanics", title: "Motion in a Plane", weight: "Medium", estQ: "1" },
+        { id: "p4", subject: "Physics", cls: 11, unit: "Mechanics", title: "Laws of Motion", weight: "Medium", estQ: "1" },
+        { id: "p5", subject: "Physics", cls: 11, unit: "Mechanics", title: "Work, Energy and Power", weight: "High", estQ: "1–2" },
+        { id: "p6", subject: "Physics", cls: 11, unit: "Mechanics", title: "System of Particles and Rotational Motion", weight: "High", estQ: "1–2" },
+        { id: "p7", subject: "Physics", cls: 11, unit: "Mechanics", title: "Gravitation", weight: "High", estQ: "1–2" },
+        { id: "p8", subject: "Physics", cls: 11, unit: "Bulk Matter", title: "Mechanical Properties of Solids", weight: "Low", estQ: "0–1" },
+        { id: "p9", subject: "Physics", cls: 11, unit: "Bulk Matter", title: "Mechanical Properties of Fluids", weight: "Medium", estQ: "1" },
+        { id: "p10", subject: "Physics", cls: 11, unit: "Thermal", title: "Thermal Properties of Matter", weight: "Medium", estQ: "1" },
+        { id: "p11", subject: "Physics", cls: 11, unit: "Thermal", title: "Thermodynamics", weight: "High", estQ: "1–2" },
+        { id: "p12", subject: "Physics", cls: 11, unit: "Thermal", title: "Kinetic Theory", weight: "Medium", estQ: "1" },
+        { id: "p13", subject: "Physics", cls: 11, unit: "Osc. & Waves", title: "Oscillations", weight: "Medium", estQ: "1" },
+        { id: "p14", subject: "Physics", cls: 11, unit: "Osc. & Waves", title: "Waves", weight: "Low", estQ: "0–1" },
+        // PHYSICS — Class 12 (15)
+        { id: "p15", subject: "Physics", cls: 12, unit: "Electrostatics", title: "Electric Charges and Fields", weight: "High", estQ: "1–2" },
+        { id: "p16", subject: "Physics", cls: 12, unit: "Electrostatics", title: "Electrostatic Potential and Capacitance", weight: "High", estQ: "1–2" },
+        { id: "p17", subject: "Physics", cls: 12, unit: "Electricity", title: "Current Electricity", weight: "High", estQ: "2" },
+        { id: "p18", subject: "Physics", cls: 12, unit: "Magnetism", title: "Moving Charges and Magnetism", weight: "High", estQ: "1–2" },
+        { id: "p19", subject: "Physics", cls: 12, unit: "Magnetism", title: "Magnetism and Matter", weight: "Low", estQ: "0–1" },
+        { id: "p20", subject: "Physics", cls: 12, unit: "EMI & AC", title: "Electromagnetic Induction", weight: "Medium", estQ: "1" },
+        { id: "p21", subject: "Physics", cls: 12, unit: "EMI & AC", title: "Alternating Current", weight: "Medium", estQ: "1" },
+        { id: "p22", subject: "Physics", cls: 12, unit: "EM Waves", title: "Electromagnetic Waves", weight: "Medium", estQ: "1" },
+        { id: "p23", subject: "Physics", cls: 12, unit: "Optics", title: "Ray Optics and Optical Instruments", weight: "High", estQ: "1–2" },
+        { id: "p24", subject: "Physics", cls: 12, unit: "Optics", title: "Wave Optics", weight: "Medium", estQ: "1" },
+        { id: "p25", subject: "Physics", cls: 12, unit: "Modern Physics", title: "Dual Nature of Radiation and Matter", weight: "High", estQ: "1–2" },
+        { id: "p26", subject: "Physics", cls: 12, unit: "Modern Physics", title: "Atoms", weight: "High", estQ: "1" },
+        { id: "p27", subject: "Physics", cls: 12, unit: "Modern Physics", title: "Nuclei", weight: "Medium", estQ: "1" },
+        { id: "p28", subject: "Physics", cls: 12, unit: "Electronics", title: "Semiconductor Electronics", weight: "High", estQ: "1–2" },
+        { id: "p29", subject: "Physics", cls: 12, unit: "Unit 20 Practical", title: "Experimental Skills (Vernier, Screw Gauge, Circuits)", weight: "Medium", estQ: "1" },
+
+        // CHEMISTRY — Class 11 (9)
+        { id: "c1", subject: "Chemistry", cls: 11, unit: "Physical", title: "Some Basic Concepts of Chemistry", weight: "Medium", estQ: "1" },
+        { id: "c2", subject: "Chemistry", cls: 11, unit: "Physical", title: "Structure of Atom", weight: "High", estQ: "1–2" },
+        { id: "c3", subject: "Chemistry", cls: 11, unit: "Inorganic", title: "Classification of Elements and Periodicity", weight: "Medium", estQ: "1" },
+        { id: "c4", subject: "Chemistry", cls: 11, unit: "Inorganic", title: "Chemical Bonding and Molecular Structure", weight: "High", estQ: "2" },
+        { id: "c5", subject: "Chemistry", cls: 11, unit: "Physical", title: "Chemical Thermodynamics", weight: "High", estQ: "1–2" },
+        { id: "c6", subject: "Chemistry", cls: 11, unit: "Physical", title: "Equilibrium", weight: "High", estQ: "1–2" },
+        { id: "c7", subject: "Chemistry", cls: 11, unit: "Physical", title: "Redox Reactions", weight: "Low", estQ: "0–1" },
+        { id: "c8", subject: "Chemistry", cls: 11, unit: "Organic", title: "Organic Chemistry: Basic Principles (GOC)", weight: "High", estQ: "2" },
+        { id: "c9", subject: "Chemistry", cls: 11, unit: "Organic", title: "Hydrocarbons", weight: "Medium", estQ: "1" },
+        // CHEMISTRY — Class 12 (12)
+        { id: "c10", subject: "Chemistry", cls: 12, unit: "Physical", title: "Solutions", weight: "High", estQ: "1–2" },
+        { id: "c11", subject: "Chemistry", cls: 12, unit: "Physical", title: "Electrochemistry", weight: "High", estQ: "1–2" },
+        { id: "c12", subject: "Chemistry", cls: 12, unit: "Physical", title: "Chemical Kinetics", weight: "High", estQ: "1–2" },
+        { id: "c13", subject: "Chemistry", cls: 12, unit: "Inorganic", title: "The p-Block Elements (Groups 13–18)", weight: "Medium", estQ: "1" },
+        { id: "c14", subject: "Chemistry", cls: 12, unit: "Inorganic", title: "The d- and f-Block Elements", weight: "High", estQ: "1–2" },
+        { id: "c15", subject: "Chemistry", cls: 12, unit: "Inorganic", title: "Coordination Compounds", weight: "High", estQ: "2–3" },
+        { id: "c16", subject: "Chemistry", cls: 12, unit: "Organic", title: "Haloalkanes and Haloarenes", weight: "Medium", estQ: "1" },
+        { id: "c17", subject: "Chemistry", cls: 12, unit: "Organic", title: "Alcohols, Phenols and Ethers", weight: "High", estQ: "1–2" },
+        { id: "c18", subject: "Chemistry", cls: 12, unit: "Organic", title: "Aldehydes, Ketones and Carboxylic Acids", weight: "High", estQ: "1–2" },
+        { id: "c19", subject: "Chemistry", cls: 12, unit: "Organic", title: "Amines", weight: "Medium", estQ: "1" },
+        { id: "c20", subject: "Chemistry", cls: 12, unit: "Organic", title: "Biomolecules", weight: "High", estQ: "1–2" },
+        { id: "c21", subject: "Chemistry", cls: 12, unit: "Unit 20 Practical", title: "Principles Related to Practical Chemistry", weight: "Medium", estQ: "1" },
+
+        // MATHEMATICS — Class 11 (12)
+        { id: "m1", subject: "Mathematics", cls: 11, unit: "Algebra (U1)", title: "Sets, Relations and Functions", weight: "High", estQ: "1–2" },
+        { id: "m2", subject: "Mathematics", cls: 11, unit: "Algebra (U2)", title: "Complex Numbers", weight: "Medium", estQ: "1" },
+        { id: "m3", subject: "Mathematics", cls: 11, unit: "Algebra (U2)", title: "Quadratic Equations", weight: "High", estQ: "1–2" },
+        { id: "m4", subject: "Mathematics", cls: 11, unit: "Algebra (U4)", title: "Permutations and Combinations", weight: "High", estQ: "1–2" },
+        { id: "m5", subject: "Mathematics", cls: 11, unit: "Algebra (U5)", title: "Binomial Theorem", weight: "High", estQ: "1–2" },
+        { id: "m6", subject: "Mathematics", cls: 11, unit: "Algebra (U6)", title: "Sequences and Series", weight: "High", estQ: "1–2" },
+        { id: "m7", subject: "Mathematics", cls: 11, unit: "Trigonometry (U14)", title: "Trigonometric Functions & Equations", weight: "Medium", estQ: "1" },
+        { id: "m8", subject: "Mathematics", cls: 11, unit: "Coordinate (U11)", title: "Straight Lines", weight: "Medium", estQ: "1" },
+        { id: "m9", subject: "Mathematics", cls: 11, unit: "Coordinate (U11)", title: "Circles", weight: "Medium", estQ: "1" },
+        { id: "m10", subject: "Mathematics", cls: 11, unit: "Coordinate (U11)", title: "Conic Sections (Parabola, Ellipse, Hyperbola)", weight: "High", estQ: "2" },
+        { id: "m11", subject: "Mathematics", cls: 11, unit: "Calculus (U7)", title: "Limits and Derivatives", weight: "Medium", estQ: "1" },
+        { id: "m12", subject: "Mathematics", cls: 11, unit: "Stats & Prob (U13)", title: "Statistics", weight: "High", estQ: "1" },
+        // MATHEMATICS — Class 12 (12)
+        { id: "m13", subject: "Mathematics", cls: 12, unit: "Trigonometry (U14)", title: "Inverse Trigonometric Functions", weight: "Low", estQ: "0–1" },
+        { id: "m14", subject: "Mathematics", cls: 12, unit: "Algebra (U3)", title: "Matrices", weight: "High", estQ: "1–2" },
+        { id: "m15", subject: "Mathematics", cls: 12, unit: "Algebra (U3)", title: "Determinants", weight: "High", estQ: "1–2" },
+        { id: "m16", subject: "Mathematics", cls: 12, unit: "Calculus (U7)", title: "Continuity and Differentiability", weight: "High", estQ: "1–2" },
+        { id: "m17", subject: "Mathematics", cls: 12, unit: "Calculus (U7)", title: "Applications of Derivatives", weight: "Medium", estQ: "1" },
+        { id: "m18", subject: "Mathematics", cls: 12, unit: "Calculus (U8)", title: "Indefinite Integration", weight: "Medium", estQ: "1" },
+        { id: "m19", subject: "Mathematics", cls: 12, unit: "Calculus (U8)", title: "Definite Integration", weight: "High", estQ: "1–2" },
+        { id: "m20", subject: "Mathematics", cls: 12, unit: "Calculus (U8)", title: "Application of Integrals (Area Under Curves)", weight: "Medium", estQ: "1" },
+        { id: "m21", subject: "Mathematics", cls: 12, unit: "Calculus (U9)", title: "Differential Equations", weight: "High", estQ: "1–2" },
+        { id: "m22", subject: "Mathematics", cls: 12, unit: "Vectors & 3D (U12)", title: "Vector Algebra", weight: "High", estQ: "1–2" },
+        { id: "m23", subject: "Mathematics", cls: 12, unit: "Vectors & 3D (U12)", title: "Three-Dimensional Geometry", weight: "High", estQ: "2–3" },
+        { id: "m24", subject: "Mathematics", cls: 12, unit: "Stats & Prob (U13)", title: "Probability", weight: "High", estQ: "1–2" }
+      ];
+
+      const SUBJECTS = ["Physics", "Chemistry", "Mathematics"];
+      const SLOTS = ["Morning", "Afternoon", "Evening", "Night"];
+      const STORAGE_KEY = "jee_main_april_planner_v1";
+
+      const APRIL_MILESTONES = [
+        { label: "Reg. Opens", date: "2027-01-05", display: "5 Jan 2027" },
+        { label: "Reg. Closes", date: "2027-02-03", display: "3 Feb 2027" },
+        { label: "Correction", date: "2027-02-08", display: "8–10 Feb" },
+        { label: "City Slip", date: "2027-03-12", display: "12 Mar 2027" },
+        { label: "Admit Card", date: "2027-03-25", display: "25 Mar 2027" },
+        { label: "April Attempt", date: "2027-04-02", display: "2–7 Apr 2027", highlight: true }
+      ];
+
+      /* ------------------------------------------------------------------
+       * 2. Date & Storage Utilities
+       * ------------------------------------------------------------------ */
+      function toLocalISO(d = new Date()) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+      function addDaysISO(iso, offset) {
+        const [y, m, d] = iso.split("-").map(Number);
+        return toLocalISO(new Date(y, m - 1, d + offset));
+      }
+      function diffDays(isoA, isoB) {
+        const [y1, m1, d1] = isoA.split("-").map(Number);
+        const [y2, m2, d2] = isoB.split("-").map(Number);
+        return Math.round((new Date(y2, m2 - 1, d2).getTime() - new Date(y1, m1 - 1, d1).getTime()) / 86400000);
+      }
+      function formatNiceDate(iso) {
+        if (!iso) return "";
+        const [y, m, d] = iso.split("-").map(Number);
+        return new Date(y, m - 1, d).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+      }
+      function formatFullDay(iso) {
+        const [y, m, d] = iso.split("-").map(Number);
+        const today = toLocalISO();
+        const base = new Date(y, m - 1, d).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short", year: "numeric" });
+        if (iso === today) return `Today · ${base}`;
+        if (iso === addDaysISO(today, 1)) return `Tomorrow · ${base}`;
+        if (iso === addDaysISO(today, -1)) return `Yesterday · ${base}`;
+        return base;
+      }
+      function uid(prefix = "id") {
+        return `${prefix}_${Math.random().toString(36).slice(2, 8)}${Date.now().toString(36).slice(-4)}`;
+      }
+      function esc(str) {
+        return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      function subjectClass(subj) {
+        const s = String(subj || "").toLowerCase();
+        if (s === "physics") return "subj-physics";
+        if (s === "chemistry") return "subj-chemistry";
+        if (s === "mathematics" || s === "maths") return "subj-mathematics";
+        if (s === "full mock") return "subj-fullmock";
+        return "subj-physics";
+      }
+
+      let storageAvailable = true;
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.settings && parsed.chapters) return parsed;
+          }
+        } catch (e) { storageAvailable = false; }
+        return createSampleState();
+      }
+      function saveState() {
+        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+        catch (e) { storageAvailable = false; }
+      }
+
+      function createBlankState() {
+        const chapters = {};
+        SYLLABUS.forEach(ch => {
+          chapters[ch.id] = { concepts: false, pyq: false, rev: false, confidence: "none", notes: "", nextRev: "" };
+        });
+        return {
+          isSample: false,
+          bannerDismissed: true,
+          settings: {
+            examLabel: "April 2027 Attempt",
+            examDate: "2027-04-02",
+            targetScore: 240,
+            dailyHours: 8
+          },
+          chapters,
+          tasks: [],
+          mocks: [],
+          mistakes: [],
+          sessions: []
+        };
+      }
+
+      function createSampleState() {
+        const today = toLocalISO();
+        const st = createBlankState();
+        st.isSample = true;
+        st.bannerDismissed = false;
+
+        const strongDone = ["p1","p2","p3","p4","p5","p7","p15","p17","p25","p26","c1","c2","c3","c4","c10","c12","c15","m1","m3","m12","m14","m15","m22","m23"];
+        const inProg = ["p6","p11","p16","p18","p23","p28","c5","c6","c8","c11","c14","c18","c20","m4","m5","m6","m10","m16","m19","m21","m24"];
+        const weakFlags = {
+          p6: "Rolling on inclined planes & angular momentum conservation numeric traps.",
+          c6: "Ionic equilibrium buffer & solubility product approximations.",
+          m10: "Focal chord & tangent/chord properties without deleted tangent formulas.",
+          m19: "King's rule + Leibniz differentiation under integral sign PYQs."
+        };
+
+        strongDone.forEach((id, i) => {
+          st.chapters[id] = {
+            concepts: true, pyq: true, rev: true,
+            confidence: i % 4 === 0 ? "moderate" : "strong",
+            notes: "",
+            nextRev: i % 4 === 0 ? addDaysISO(today, 1) : addDaysISO(today, 9 + (i % 6))
+          };
+        });
+        inProg.forEach((id, i) => {
+          st.chapters[id] = {
+            concepts: true, pyq: i % 2 === 0, rev: false,
+            confidence: weakFlags[id] ? "weak" : "moderate",
+            notes: weakFlags[id] || "",
+            nextRev: weakFlags[id] ? addDaysISO(today, -1) : addDaysISO(today, 2 + (i % 3))
+          };
+        });
+
+        st.tasks = [
+          { id: uid("t"), date: today, slot: "Morning", subject: "Mathematics", type: "PYQs", title: "3D Geometry & Vector Algebra 2024–2026 Shift PYQs", duration: 2, priority: "high", done: true },
+          { id: uid("t"), date: today, slot: "Afternoon", subject: "Physics", type: "Numerical Drill", title: "Current Electricity & Capacitors (15 integer Qs)", duration: 1.5, priority: "high", done: true },
+          { id: uid("t"), date: today, slot: "Evening", subject: "Chemistry", type: "Revision", title: "Coordination Compounds CFT & spectrochemical series", duration: 1.5, priority: "normal", done: false },
+          { id: uid("t"), date: today, slot: "Night", subject: "Mathematics", type: "Problem Solving", title: "Definite Integration — King's rule & Leibniz drill", duration: 1.5, priority: "high", done: false },
+          { id: uid("t"), date: addDaysISO(today, -1), slot: "Morning", subject: "Physics", type: "PYQs", title: "Modern Physics (Dual Nature + Atoms) rapid PYQs", duration: 2, priority: "high", done: true },
+          { id: uid("t"), date: addDaysISO(today, -1), slot: "Evening", subject: "Chemistry", type: "Concepts", title: "Biomolecules amino acids & DNA/RNA structures", duration: 1.5, priority: "normal", done: true },
+          { id: uid("t"), date: addDaysISO(today, -2), slot: "Afternoon", subject: "Mathematics", type: "Revision", title: "Matrices & Determinants Cayley-Hamilton shortcuts", duration: 2, priority: "high", done: true },
+          { id: uid("t"), date: addDaysISO(today, -3), slot: "Morning", subject: "Physics", type: "Error Analysis", title: "Paper 1 Mock #5 negative marks autopsy", duration: 1.5, priority: "high", done: true },
+          { id: uid("t"), date: addDaysISO(today, 1), slot: "Morning", subject: "Chemistry", type: "PYQs", title: "Electrochemistry Nernst equation numericals", duration: 2, priority: "high", done: false },
+          { id: uid("t"), date: addDaysISO(today, 1), slot: "Afternoon", subject: "Physics", type: "Problem Solving", title: "Rotational Motion rolling & impulse drill", duration: 1.5, priority: "high", done: false },
+          { id: uid("t"), date: addDaysISO(today, 2), slot: "Afternoon", subject: "Mathematics", type: "CBT Mock", title: "Full Paper 1 CBT Mock #6 (3:00–6:00 PM)", duration: 3, priority: "high", done: false }
+        ];
+
+        st.mocks = [
+          { id: uid("m"), name: "Full Mock #1", date: addDaysISO(today, -34), type: "Full Syllabus", p: { c: 15, w: 4 }, c: { c: 16, w: 4 }, m: { c: 8, w: 4 } },
+          { id: uid("m"), name: "Full Mock #2", date: addDaysISO(today, -26), type: "Full Syllabus", p: { c: 17, w: 4 }, c: { c: 17, w: 3 }, m: { c: 10, w: 3 } },
+          { id: uid("m"), name: "Full Mock #3", date: addDaysISO(today, -18), type: "Full Syllabus", p: { c: 18, w: 3 }, c: { c: 18, w: 3 }, m: { c: 12, w: 3 } },
+          { id: uid("m"), name: "Full Mock #4", date: addDaysISO(today, -11), type: "Full Syllabus", p: { c: 19, w: 2 }, c: { c: 19, w: 2 }, m: { c: 14, w: 2 } },
+          { id: uid("m"), name: "Full Mock #5", date: addDaysISO(today, -4), type: "Full Syllabus", p: { c: 20, w: 2 }, c: { c: 20, w: 1 }, m: { c: 16, w: 2 } }
+        ];
+
+        st.mistakes = [
+          { id: uid("e"), subject: "Mathematics", reason: "Calculation Slip", topic: "Definite Integration — forgot to split |x − 2|", note: "Sketch the sign change on [a, b] before evaluating any modulus integral.", fixed: false },
+          { id: uid("e"), subject: "Physics", reason: "Silly Reading Error", topic: "Current Electricity — unit mA vs A in numerical", note: "Double-check requested unit before typing the rounded integer in Sec B.", fixed: false },
+          { id: uid("e"), subject: "Chemistry", reason: "Formula Forgotten", topic: "Chemical Kinetics — half-life of nth order reaction", note: "t1/2 ∝ 1 / [A]0^(n−1); zero order = [A]0/2k, first order = 0.693/k.", fixed: true }
+        ];
+
+        st.sessions = [
+          { id: uid("s"), date: today, subject: "Mathematics", label: "3D Geometry & Vectors shift PYQs", minutes: 105 },
+          { id: uid("s"), date: today, subject: "Physics", label: "Current Electricity numerical sprint", minutes: 75 }
+        ];
+        return st;
+      }
+
+      /* ------------------------------------------------------------------
+       * 3. App State & Timer Presets
+       * ------------------------------------------------------------------ */
+      let state = loadState();
+      const ui = {
+        activeTab: "overview",
+        plannerView: "daily",
+        selectedDate: toLocalISO(),
+        mockChartMode: "total",
+        editingChapterId: null,
+        filters: { search: "", subject: "All", cls: "All", weight: "All", status: "All", confidence: "All" }
+      };
+
+      const timer = {
+        mode: "pomodoro",
+        phase: "focus",
+        totalSec: 25 * 60,
+        remainingSec: 25 * 60,
+        elapsedInRunSec: 0,
+        running: false,
+        muted: false,
+        intervalId: null
+      };
+
+      const TIMER_PRESETS = {
+        pomodoro: { focus: 25 * 60, break: 5 * 60, label: "Pomodoro", totalQ: 0 },
+        deep: { focus: 50 * 60, break: 10 * 60, label: "Deep Work", totalQ: 0 },
+        drill: { focus: 60 * 60, break: 10 * 60, label: "Maths Drill", totalQ: 25 },
+        mock: { focus: 180 * 60, break: 0, label: "JEE CBT Mock", totalQ: 75 },
+        custom: { focus: 45 * 60, break: 5 * 60, label: "Custom Focus", totalQ: 0 }
+      };
+
+      /* ------------------------------------------------------------------
+       * 4. Toast & Audio Notification
+       * ------------------------------------------------------------------ */
+      function showToast(message) {
+        const root = document.getElementById("toast-root");
+        const el = document.createElement("div");
+        el.className = "toast-banner text-xs font-medium px-3.5 py-2 rounded-xl";
+        el.textContent = message;
+        root.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 220ms ease";
+          setTimeout(() => el.remove(), 240);
+        }, 2600);
+      }
+
+      function playChime() {
+        if (timer.muted) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + i * 0.14);
+            gain.gain.setValueAtTime(0.001, now + i * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.09, now + i * 0.14 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.14);
+            osc.stop(now + i * 0.14 + 0.5);
+          });
+        } catch (e) {}
+      }
+
+      /* ------------------------------------------------------------------
+       * 5. Computed Metrics
+       * ------------------------------------------------------------------ */
+      function getChapterState(id) {
+        return state.chapters[id] || { concepts: false, pyq: false, rev: false, confidence: "none", notes: "", nextRev: "" };
+      }
+      function computeSubjectStats(subject) {
+        const list = SYLLABUS.filter(ch => ch.subject === subject);
+        let concepts = 0, pyq = 0, rev = 0, fullyDone = 0;
+        list.forEach(ch => {
+          const cs = getChapterState(ch.id);
+          if (cs.concepts) concepts++;
+          if (cs.pyq) pyq++;
+          if (cs.rev) rev++;
+          if (cs.concepts && cs.pyq && cs.rev) fullyDone++;
+        });
+        const totalChecks = list.length * 3;
+        return {
+          subject, count: list.length, concepts, pyq, rev, fullyDone,
+          pct: totalChecks ? Math.round(((concepts + pyq + rev) / totalChecks) * 100) : 0
+        };
+      }
+      function computeOverallStats() {
+        const today = toLocalISO();
+        let doneChecks = 0, fullyDone = 0, c11Done = 0, c11Tot = 0, c12Done = 0, c12Tot = 0, dueRevCount = 0;
+        SYLLABUS.forEach(ch => {
+          const cs = getChapterState(ch.id);
+          const pts = (cs.concepts ? 1 : 0) + (cs.pyq ? 1 : 0) + (cs.rev ? 1 : 0);
+          doneChecks += pts;
+          if (pts === 3) fullyDone++;
+          if (ch.cls === 11) { c11Tot += 3; c11Done += pts; } else { c12Tot += 3; c12Done += pts; }
+          if ((cs.nextRev && cs.nextRev <= today) || cs.confidence === "weak") dueRevCount++;
+        });
+        const bySubj = {};
+        SUBJECTS.forEach(s => bySubj[s] = computeSubjectStats(s));
+        const weightedPct = Math.round((bySubj.Physics.pct + bySubj.Chemistry.pct + bySubj.Mathematics.pct) / 3);
+        return {
+          total: SYLLABUS.length, fullyDone,
+          pct: Math.round((doneChecks / (SYLLABUS.length * 3)) * 100),
+          weightedPct,
+          c11Pct: Math.round((c11Done / c11Tot) * 100),
+          c12Pct: Math.round((c12Done / c12Tot) * 100),
+          dueRevCount, bySubj
+        };
+      }
+      function scoreMock(m) {
+        const sp = m.p.c * 4 - m.p.w;
+        const sc = m.c.c * 4 - m.c.w;
+        const sm = m.m.c * 4 - m.m.w;
+        const correct = m.p.c + m.c.c + m.m.c;
+        const wrong = m.p.w + m.c.w + m.m.w;
+        const attempted = correct + wrong;
+        return { p: sp, c: sc, m: sm, total: sp + sc + sm, correct, wrong, attempted, accuracy: attempted > 0 ? Math.round((correct / attempted) * 100) : 0 };
+      }
+      function computeStreak() {
+        const active = new Set();
+        state.tasks.filter(t => t.done).forEach(t => active.add(t.date));
+        state.sessions.forEach(s => active.add(s.date));
+        state.mocks.forEach(m => active.add(m.date));
+        const today = toLocalISO();
+        let cursor = active.has(today) ? today : addDaysISO(today, -1);
+        let streak = 0;
+        while (active.has(cursor) && streak < 365) { streak++; cursor = addDaysISO(cursor, -1); }
+        return streak;
+      }
+
+      /* ------------------------------------------------------------------
+       * 6. Header & Navigation
+       * ------------------------------------------------------------------ */
+      function renderHeader() {
+        const today = toLocalISO();
+        const daysLeft = diffDays(today, state.settings.examDate);
+        document.getElementById("header-exam-label").textContent = state.settings.examLabel;
+        document.getElementById("header-target").textContent = `${state.settings.targetScore}/300`;
+        const cdEl = document.getElementById("header-countdown");
+        if (daysLeft > 0) {
+          cdEl.textContent = `${daysLeft} days`;
+          cdEl.style.color = daysLeft <= 30 ? "var(--warning)" : "var(--foreground)";
+        } else if (daysLeft === 0) {
+          cdEl.textContent = "Exam Day";
+          cdEl.style.color = "var(--success)";
+        } else {
+          cdEl.textContent = `${Math.abs(daysLeft)}d ago`;
+          cdEl.style.color = "var(--muted-foreground)";
+        }
+
+        const overall = computeOverallStats();
+        document.getElementById("tab-syllabus-badge").textContent = `${overall.pct}%`;
+        const todayPending = state.tasks.filter(t => t.date === today && !t.done).length;
+        const plannerBadge = document.getElementById("tab-planner-badge");
+        plannerBadge.textContent = String(todayPending);
+        plannerBadge.className = todayPending > 0
+          ? "text-xs px-1.5 py-0.5 rounded status-pill-warning tabular-nums"
+          : "text-xs px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--muted-foreground)] tabular-nums";
+
+        const banner = document.getElementById("sample-banner");
+        const showBanner = state.isSample && !state.bannerDismissed;
+        banner.classList.toggle("hidden", !showBanner);
+        banner.classList.toggle("flex", showBanner);
+      }
+
+      function switchTab(tabName) {
+        ui.activeTab = tabName;
+        ["overview", "syllabus", "planner", "mocks", "timer"].forEach(t => {
+          const btn = document.getElementById(`tab-${t}`);
+          const panel = document.getElementById(`panel-${t}`);
+          const active = t === tabName;
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+          if (active) {
+            panel.classList.remove("hidden");
+            panel.classList.remove("panel-animate");
+            void panel.offsetWidth;
+            panel.classList.add("panel-animate");
+          } else {
+            panel.classList.add("hidden");
+          }
+        });
+        renderActiveTab();
+      }
+
+      function renderActiveTab() {
+        renderHeader();
+        if (ui.activeTab === "overview") renderOverview();
+        else if (ui.activeTab === "syllabus") renderSyllabus();
+        else if (ui.activeTab === "planner") renderPlanner();
+        else if (ui.activeTab === "mocks") renderMocks();
+        else if (ui.activeTab === "timer") renderTimerPanel();
+      }
+
+      /* ------------------------------------------------------------------
+       * 7. Overview Tab
+       * ------------------------------------------------------------------ */
+      function renderOverview() {
+        const overall = computeOverallStats();
+        const today = toLocalISO();
+        const sessionMin = state.sessions.filter(s => s.date === today).reduce((a, s) => a + (Number(s.minutes) || 0), 0);
+        const taskDoneHrs = state.tasks.filter(t => t.date === today && t.done).reduce((a, t) => a + t.duration, 0);
+        const displayHrs = Math.max(sessionMin / 60, taskDoneHrs);
+        const targetHrs = state.settings.dailyHours || 8;
+
+        document.getElementById("kpi-syllabus-pct").textContent = `${overall.pct}%`;
+        document.getElementById("kpi-syllabus-sub").textContent = `${overall.fullyDone}/${overall.total} done`;
+        document.getElementById("kpi-syllabus-bar").style.width = `${overall.pct}%`;
+
+        document.getElementById("kpi-hours-val").textContent = `${displayHrs.toFixed(1)}h`;
+        document.getElementById("kpi-hours-target").textContent = `/ ${targetHrs}h goal`;
+        document.getElementById("kpi-hours-bar").style.width = `${Math.min(100, Math.round((displayHrs / targetHrs) * 100))}%`;
+
+        const sortedMocks = [...state.mocks].sort((a, b) => a.date.localeCompare(b.date));
+        if (sortedMocks.length) {
+          const last = scoreMock(sortedMocks[sortedMocks.length - 1]);
+          document.getElementById("kpi-mock-val").textContent = String(last.total);
+          document.getElementById("kpi-mock-bar").style.width = `${Math.max(0, Math.min(100, Math.round((last.total / 300) * 100)))}%`;
+          if (sortedMocks.length >= 2) {
+            const prev = scoreMock(sortedMocks[sortedMocks.length - 2]);
+            const diff = last.total - prev.total;
+            const dEl = document.getElementById("kpi-mock-delta");
+            dEl.textContent = `${diff >= 0 ? "+" : ""}${diff} vs prev`;
+            dEl.style.color = diff >= 0 ? "var(--success)" : "var(--error)";
+          } else {
+            document.getElementById("kpi-mock-delta").textContent = `${last.accuracy}% acc.`;
+            document.getElementById("kpi-mock-delta").style.color = "var(--muted-foreground)";
+          }
+        } else {
+          document.getElementById("kpi-mock-val").textContent = "—";
+          document.getElementById("kpi-mock-delta").textContent = "no mocks yet";
+          document.getElementById("kpi-mock-bar").style.width = "0%";
+        }
+
+        document.getElementById("kpi-streak-val").textContent = `${computeStreak()}d`;
+        document.getElementById("kpi-due-rev").textContent = `${overall.dueRevCount} priority`;
+
+        const latestMockRatio = sortedMocks.length ? (scoreMock(sortedMocks[sortedMocks.length - 1]).total / 300) * 100 : null;
+        const readiness = latestMockRatio !== null ? Math.round(overall.weightedPct * 0.45 + latestMockRatio * 0.55) : overall.weightedPct;
+        document.getElementById("kpi-readiness-note").textContent = `Est. readiness: ${readiness}%`;
+
+        // Milestones
+        document.getElementById("april-milestones").innerHTML = APRIL_MILESTONES.map(ms => {
+          const days = diffDays(today, ms.date);
+          const done = days < 0;
+          const badge = done ? "Done" : (days === 0 ? "Today" : `in ${days}d`);
+          return `
+            <div class="surface-subtle p-2.5 ${ms.highlight ? "border-[var(--primary)]" : ""} ${done ? "opacity-65" : ""}">
+              <div class="text-[var(--muted-foreground)] leading-tight">${esc(ms.label)}</div>
+              <div class="font-semibold mt-0.5 tabular-nums ${ms.highlight ? "text-[var(--primary)]" : ""}">${esc(ms.display)}</div>
+              <div class="text-[var(--muted-foreground)] tabular-nums mt-0.5">${badge}</div>
+            </div>
+          `;
+        }).join("");
+
+        // Subject mastery bars
+        document.getElementById("overview-subject-bars").innerHTML = SUBJECTS.map(subj => {
+          const st = overall.bySubj[subj];
+          return `
+            <div class="${subjectClass(subj)} space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full subj-dot shrink-0"></span>
+                  <span class="font-medium">${subj}</span>
+                  <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">(100 marks · ${st.count} units)</span>
+                </div>
+                <div class="flex items-center gap-2.5 tabular-nums shrink-0">
+                  <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">C:${st.concepts}/${st.count} · P:${st.pyq}/${st.count} · R:${st.rev}/${st.count}</span>
+                  <span class="font-semibold text-xs sm:text-sm w-10 text-right">${st.pct}%</span>
+                </div>
+              </div>
+              <div class="h-2 rounded-full bg-[var(--content)] overflow-hidden">
+                <div class="h-full rounded-full subj-bar" style="width:${st.pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+        document.getElementById("overview-class-split").textContent = `Class 11: ${overall.c11Pct}%  ·  Class 12: ${overall.c12Pct}%`;
+
+        // Today's study plan
+        document.getElementById("overview-today-label").textContent = formatFullDay(today);
+        const todayTasks = state.tasks.filter(t => t.date === today);
+        const tasksRoot = document.getElementById("overview-today-tasks");
+        if (!todayTasks.length) {
+          tasksRoot.innerHTML = `
+            <div class="surface-subtle p-5 text-center space-y-2">
+              <p class="text-xs text-[var(--muted-foreground)]">No study blocks scheduled for today yet.</p>
+              <button type="button" id="btn-empty-autoplan" class="btn-primary text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer">Auto-plan Today</button>
+            </div>
+          `;
+          document.getElementById("btn-empty-autoplan")?.addEventListener("click", () => autoPlanDay(today));
+        } else {
+          tasksRoot.innerHTML = todayTasks.slice(0, 6).map(t => `
+            <div class="flex items-start gap-2.5 p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] ${t.done ? "opacity-65" : ""}">
+              <input type="checkbox" class="jee-check mt-0.5" data-toggle-task="${t.id}" ${t.done ? "checked" : ""} aria-label="Mark ${esc(t.title)} complete" />
+              <div class="min-w-0 flex-1">
+                <div class="text-xs sm:text-sm font-medium leading-snug ${t.done ? "line-through text-[var(--muted-foreground)]" : ""}">${esc(t.title)}</div>
+                <div class="flex items-center gap-1.5 mt-1 flex-wrap text-xs">
+                  <span class="${subjectClass(t.subject)} subj-badge px-1.5 py-0.5 rounded">${esc(t.subject)}</span>
+                  <span class="text-[var(--muted-foreground)]">${esc(t.slot)} · ${t.duration}h</span>
+                </div>
+              </div>
+            </div>
+          `).join("");
+        }
+
+        // Priority Focus Queue
+        const priority = SYLLABUS.map(ch => ({ ch, cs: getChapterState(ch.id) }))
+          .filter(({ cs }) => (cs.nextRev && cs.nextRev <= today) || cs.confidence === "weak")
+          .sort((a, b) => ((a.cs.nextRev && a.cs.nextRev <= today ? 0 : 1) - (b.cs.nextRev && b.cs.nextRev <= today ? 0 : 1)) || ((a.ch.weight === "High" ? 0 : 1) - (b.ch.weight === "High" ? 0 : 1)));
+
+        document.getElementById("priority-queue-count").textContent = String(priority.length);
+        const pqRoot = document.getElementById("overview-priority-queue");
+        pqRoot.innerHTML = priority.length ? priority.slice(0, 5).map(({ ch, cs }) => {
+          const overdue = cs.nextRev && cs.nextRev <= today;
+          return `
+            <button type="button" data-open-chapter="${ch.id}" class="w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-lg border border-[var(--card-border)] hover:border-[var(--border)] bg-[var(--background)] cursor-pointer transition-colors">
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-medium truncate">${esc(ch.title)}</div>
+                <div class="flex items-center gap-1.5 mt-0.5 text-xs">
+                  <span class="${subjectClass(ch.subject)} subj-badge px-1.5 py-0.5 rounded">${ch.subject}</span>
+                  ${cs.confidence === "weak" ? `<span class="status-pill-error px-1.5 py-0.5 rounded">Weak</span>` : ""}
+                  ${overdue ? `<span class="status-pill-warning px-1.5 py-0.5 rounded tabular-nums">Rev due ${formatNiceDate(cs.nextRev)}</span>` : ""}
+                </div>
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)] shrink-0">Review →</span>
+            </button>
+          `;
+        }).join("") : `<div class="surface-subtle p-4 text-xs text-[var(--muted-foreground)] text-center">All caught up — no overdue revisions or Weak chapters.</div>`;
+
+        renderSVGLineChart(document.getElementById("overview-mini-chart"), sortedMocks, "total", 170);
+      }
+
+      /* ------------------------------------------------------------------
+       * 8. Syllabus Tab
+       * ------------------------------------------------------------------ */
+      function getFilteredSyllabus() {
+        const f = ui.filters;
+        const q = f.search.trim().toLowerCase();
+        const today = toLocalISO();
+        return SYLLABUS.filter(ch => {
+          const cs = getChapterState(ch.id);
+          if (f.subject !== "All" && ch.subject !== f.subject) return false;
+          if (f.cls !== "All" && String(ch.cls) !== f.cls) return false;
+          if (f.weight !== "All" && ch.weight !== f.weight) return false;
+          if (f.confidence !== "All" && cs.confidence !== f.confidence) return false;
+          if (f.status === "not_started" && (cs.concepts || cs.pyq || cs.rev)) return false;
+          if (f.status === "in_progress" && ((cs.concepts && cs.pyq && cs.rev) || (!cs.concepts && !cs.pyq && !cs.rev))) return false;
+          if (f.status === "completed" && !(cs.concepts && cs.pyq && cs.rev)) return false;
+          if (f.status === "due_revision" && !(cs.nextRev && cs.nextRev <= today)) return false;
+          if (q && !(ch.title.toLowerCase().includes(q) || ch.unit.toLowerCase().includes(q) || ch.subject.toLowerCase().includes(q))) return false;
+          return true;
+        });
+      }
+      function weightPill(w) { return w === "High" ? "status-pill-warning" : "status-pill-muted"; }
+
+      function renderSyllabus() {
+        document.querySelectorAll("[data-filter-subject]").forEach(b => b.setAttribute("data-active", b.dataset.filterSubject === ui.filters.subject ? "true" : "false"));
+        let activeExtra = 0;
+        ["subject","cls","weight","status","confidence"].forEach(k => { if (ui.filters[k] !== "All") activeExtra++; });
+        const mBadge = document.getElementById("mobile-filter-count");
+        mBadge.textContent = String(activeExtra);
+        mBadge.classList.toggle("hidden", activeExtra === 0);
+
+        const items = getFilteredSyllabus();
+        const today = toLocalISO();
+        let cDone = 0, pDone = 0, rDone = 0;
+        items.forEach(ch => {
+          const cs = getChapterState(ch.id);
+          if (cs.concepts) cDone++; if (cs.pyq) pDone++; if (cs.rev) rDone++;
+        });
+        const denom = items.length || 1;
+        document.getElementById("syllabus-summary-text").textContent = `Showing ${items.length} of ${SYLLABUS.length} chapters`;
+        document.getElementById("syllabus-stage-concepts").textContent = `Concepts: ${Math.round((cDone / denom) * 100)}%`;
+        document.getElementById("syllabus-stage-pyq").textContent = `PYQs: ${Math.round((pDone / denom) * 100)}%`;
+        document.getElementById("syllabus-stage-rev").textContent = `Rev: ${Math.round((rDone / denom) * 100)}%`;
+
+        const tbody = document.getElementById("syllabus-table-body");
+        tbody.innerHTML = items.length ? items.map(ch => {
+          const cs = getChapterState(ch.id);
+          const revDue = cs.nextRev && cs.nextRev <= today;
+          return `
+            <tr class="table-row-hover transition-colors">
+              <td class="py-2.5 px-4">
+                <div class="font-medium text-xs sm:text-sm leading-snug">${esc(ch.title)}</div>
+                <div class="flex items-center gap-1.5 mt-0.5 text-xs">
+                  <span class="${subjectClass(ch.subject)} subj-badge px-1.5 py-0.5 rounded">${ch.subject}</span>
+                  <span class="text-[var(--muted-foreground)]">${esc(ch.unit)}</span>
+                  ${revDue ? `<span class="status-pill-warning px-1.5 py-0.5 rounded">Rev due</span>` : ""}
+                </div>
+              </td>
+              <td class="py-2.5 px-2 text-xs text-[var(--muted-foreground)] tabular-nums">${ch.cls}th</td>
+              <td class="py-2.5 px-2"><span class="${weightPill(ch.weight)} text-xs px-1.5 py-0.5 rounded whitespace-nowrap">${ch.weight} · ${ch.estQ}Q</span></td>
+              <td class="py-2.5 px-2 text-center"><input type="checkbox" class="jee-check" data-ch-check="${ch.id}" data-field="concepts" ${cs.concepts ? "checked" : ""} aria-label="${esc(ch.title)} Concepts" /></td>
+              <td class="py-2.5 px-2 text-center"><input type="checkbox" class="jee-check" data-ch-check="${ch.id}" data-field="pyq" ${cs.pyq ? "checked" : ""} aria-label="${esc(ch.title)} PYQs" /></td>
+              <td class="py-2.5 px-2 text-center"><input type="checkbox" class="jee-check" data-ch-check="${ch.id}" data-field="rev" ${cs.rev ? "checked" : ""} aria-label="${esc(ch.title)} Revision" /></td>
+              <td class="py-2.5 px-2">
+                <select class="form-input text-xs py-1 px-1.5" data-ch-conf="${ch.id}" aria-label="${esc(ch.title)} confidence">
+                  <option value="none" ${cs.confidence === "none" ? "selected" : ""}>—</option>
+                  <option value="weak" ${cs.confidence === "weak" ? "selected" : ""}>Weak</option>
+                  <option value="moderate" ${cs.confidence === "moderate" ? "selected" : ""}>Moderate</option>
+                  <option value="strong" ${cs.confidence === "strong" ? "selected" : ""}>Strong</option>
+                </select>
+              </td>
+              <td class="py-2.5 px-4 text-right whitespace-nowrap">
+                <button type="button" data-open-chapter="${ch.id}" class="btn-secondary text-xs px-2.5 py-1 rounded-md cursor-pointer">${cs.notes ? "Notes ●" : "Notes"}</button>
+              </td>
+            </tr>
+          `;
+        }).join("") : `<tr><td colspan="8" class="py-10 text-center text-xs text-[var(--muted-foreground)]">No chapters match your current filters.</td></tr>`;
+
+        const mList = document.getElementById("syllabus-mobile-list");
+        mList.innerHTML = items.length ? items.map(ch => {
+          const cs = getChapterState(ch.id);
+          const revDue = cs.nextRev && cs.nextRev <= today;
+          return `
+            <div class="surface-card p-3.5 space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-sm font-medium leading-snug">${esc(ch.title)}</div>
+                  <div class="flex items-center gap-1.5 mt-1 flex-wrap text-xs">
+                    <span class="${subjectClass(ch.subject)} subj-badge px-1.5 py-0.5 rounded">${ch.subject}</span>
+                    <span class="text-[var(--muted-foreground)]">${ch.cls}th · ${ch.estQ}Q</span>
+                    <span class="${weightPill(ch.weight)} px-1.5 py-0.5 rounded">${ch.weight}</span>
+                    ${revDue ? `<span class="status-pill-warning px-1.5 py-0.5 rounded">Due</span>` : ""}
+                  </div>
+                </div>
+                <button type="button" data-open-chapter="${ch.id}" class="btn-secondary text-xs px-2 py-1 rounded-md shrink-0 cursor-pointer">${cs.notes ? "Notes ●" : "Notes"}</button>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] text-xs">
+                <div class="flex items-center gap-2.5">
+                  <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" class="jee-check" data-ch-check="${ch.id}" data-field="concepts" ${cs.concepts ? "checked" : ""} /><span>Conc.</span></label>
+                  <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" class="jee-check" data-ch-check="${ch.id}" data-field="pyq" ${cs.pyq ? "checked" : ""} /><span>PYQs</span></label>
+                  <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" class="jee-check" data-ch-check="${ch.id}" data-field="rev" ${cs.rev ? "checked" : ""} /><span>Rev</span></label>
+                </div>
+                <select class="form-input text-xs py-1 px-1.5" data-ch-conf="${ch.id}" aria-label="Confidence">
+                  <option value="none" ${cs.confidence === "none" ? "selected" : ""}>—</option>
+                  <option value="weak" ${cs.confidence === "weak" ? "selected" : ""}>Weak</option>
+                  <option value="moderate" ${cs.confidence === "moderate" ? "selected" : ""}>Mod</option>
+                  <option value="strong" ${cs.confidence === "strong" ? "selected" : ""}>Strong</option>
+                </select>
+              </div>
+            </div>
+          `;
+        }).join("") : `<div class="surface-card p-6 text-center text-xs text-[var(--muted-foreground)]">No chapters match your current filters.</div>`;
+      }
+
+      /* ------------------------------------------------------------------
+       * 9. Daily & Weekly Planner
+       * ------------------------------------------------------------------ */
+      function renderPlanner() {
+        const isDaily = ui.plannerView === "daily";
+        document.getElementById("btn-view-daily").className = isDaily ? "text-xs font-medium px-3 py-1.5 rounded-md cursor-pointer bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]" : "text-xs font-medium px-3 py-1.5 rounded-md cursor-pointer text-[var(--muted-foreground)]";
+        document.getElementById("btn-view-weekly").className = !isDaily ? "text-xs font-medium px-3 py-1.5 rounded-md cursor-pointer bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]" : "text-xs font-medium px-3 py-1.5 rounded-md cursor-pointer text-[var(--muted-foreground)]";
+        document.getElementById("planner-date-input").value = ui.selectedDate;
+        document.getElementById("planner-daily-view").classList.toggle("hidden", !isDaily);
+        document.getElementById("planner-weekly-view").classList.toggle("hidden", isDaily);
+        if (isDaily) renderDailyPlanner(); else renderWeeklyPlanner();
+      }
+      function renderDailyPlanner() {
+        const date = ui.selectedDate;
+        const tasks = state.tasks.filter(t => t.date === date);
+        const totalHrs = tasks.reduce((a, t) => a + Number(t.duration || 0), 0);
+        const doneHrs = tasks.filter(t => t.done).reduce((a, t) => a + Number(t.duration || 0), 0);
+        const pct = totalHrs > 0 ? Math.round((doneHrs / totalHrs) * 100) : 0;
+        document.getElementById("daily-heading").textContent = formatFullDay(date);
+        document.getElementById("daily-subheading").textContent = `${tasks.length} study blocks · ${doneHrs.toFixed(1)}h completed of ${totalHrs.toFixed(1)}h planned`;
+        document.getElementById("daily-pct-text").textContent = `${pct}%`;
+        document.getElementById("daily-progress-bar").style.width = `${pct}%`;
+        const meta = { Morning: "6:00 AM – 11:00 AM", Afternoon: "12:00 PM – 4:00 PM", Evening: "4:00 PM – 8:00 PM", Night: "8:00 PM – 11:00 PM" };
+        document.getElementById("daily-slots-container").innerHTML = SLOTS.map(slot => {
+          const sTasks = tasks.filter(t => t.slot === slot);
+          const sHrs = sTasks.reduce((a, t) => a + Number(t.duration || 0), 0);
+          return `
+            <div class="surface-card p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+                <div><h3 class="text-sm font-semibold">${slot}</h3><p class="text-xs text-[var(--muted-foreground)]">${meta[slot]}</p></div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${sHrs.toFixed(1)}h</span>
+                  <button type="button" data-add-slot="${slot}" class="btn-secondary text-xs px-2 py-1 rounded-md cursor-pointer">+ Add</button>
+                </div>
+              </div>
+              <div class="space-y-2">
+                ${sTasks.length ? sTasks.map(t => `
+                  <div class="flex items-start gap-2.5 p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] ${t.done ? "opacity-65" : ""}">
+                    <input type="checkbox" class="jee-check mt-0.5" data-toggle-task="${t.id}" ${t.done ? "checked" : ""} aria-label="Toggle ${esc(t.title)}" />
+                    <div class="min-w-0 flex-1">
+                      <div class="text-xs sm:text-sm font-medium leading-snug ${t.done ? "line-through text-[var(--muted-foreground)]" : ""}">${esc(t.title)}</div>
+                      <div class="flex items-center gap-1.5 mt-1 flex-wrap text-xs">
+                        <span class="${subjectClass(t.subject)} subj-badge px-1.5 py-0.5 rounded">${esc(t.subject)}</span>
+                        <span class="status-pill-muted px-1.5 py-0.5 rounded">${esc(t.type)}</span>
+                        <span class="text-[var(--muted-foreground)] tabular-nums">${t.duration}h</span>
+                        ${t.priority === "high" ? `<span class="status-pill-error px-1.5 py-0.5 rounded">High</span>` : ""}
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" data-edit-task="${t.id}" class="btn-ghost text-xs px-1.5 py-1 rounded cursor-pointer">Edit</button>
+                      <button type="button" data-del-task="${t.id}" class="btn-ghost text-xs px-1.5 py-1 rounded cursor-pointer hover:text-[var(--error)]">✕</button>
+                    </div>
+                  </div>
+                `).join("") : `<p class="text-xs text-[var(--muted-foreground)] py-3 text-center">No block scheduled</p>`}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+      function renderWeeklyPlanner() {
+        const [y, m, d] = ui.selectedDate.split("-").map(Number);
+        const dayIdx = (new Date(y, m - 1, d).getDay() + 6) % 7;
+        const mon = addDaysISO(ui.selectedDate, -dayIdx);
+        const sun = addDaysISO(mon, 6);
+        const today = toLocalISO();
+        let weekHrs = 0;
+        const cols = Array.from({ length: 7 }, (_, i) => {
+          const iso = addDaysISO(mon, i);
+          const dayTasks = state.tasks.filter(t => t.date === iso);
+          const hrs = dayTasks.reduce((a, t) => a + Number(t.duration || 0), 0);
+          weekHrs += hrs;
+          const [yy, mm, dd] = iso.split("-").map(Number);
+          const wName = new Date(yy, mm - 1, dd).toLocaleDateString("en-IN", { weekday: "short" });
+          const isToday = iso === today;
+          return `
+            <div class="surface-card p-3 space-y-2 ${isToday ? "border-[var(--primary)]" : ""}">
+              <button type="button" data-jump-date="${iso}" class="w-full text-left flex items-center justify-between gap-1 pb-2 border-b border-[var(--card-border)] cursor-pointer">
+                <div><div class="text-xs font-semibold ${isToday ? "text-[var(--primary)]" : ""}">${wName}</div><div class="text-xs text-[var(--muted-foreground)] tabular-nums">${dd} ${new Date(yy, mm - 1, dd).toLocaleDateString("en-IN", { month: "short" })}</div></div>
+                <span class="text-xs tabular-nums text-[var(--muted-foreground)]">${hrs.toFixed(1)}h</span>
+              </button>
+              <div class="space-y-1.5 min-h-[72px]">
+                ${dayTasks.map(t => `
+                  <div class="p-2 rounded-md border border-[var(--card-border)] bg-[var(--background)] text-xs ${t.done ? "opacity-60" : ""}">
+                    <div class="flex items-center gap-1.5"><span class="${subjectClass(t.subject)} w-2 h-2 rounded-full subj-dot shrink-0"></span><span class="font-medium truncate ${t.done ? "line-through" : ""}">${esc(t.title)}</span></div>
+                    <div class="text-[var(--muted-foreground)] mt-0.5 tabular-nums">${t.slot} · ${t.duration}h</div>
+                  </div>
+                `).join("") || `<p class="text-xs text-[var(--muted-foreground)] py-2 text-center">—</p>`}
+              </div>
+            </div>
+          `;
+        }).join("");
+        document.getElementById("weekly-heading").textContent = `${formatNiceDate(mon)} – ${formatNiceDate(sun)}`;
+        document.getElementById("weekly-total-hours").textContent = `${weekHrs.toFixed(1)}h total scheduled`;
+        document.getElementById("weekly-grid").innerHTML = cols;
+      }
+
+      function autoPlanDay(dateISO) {
+        const pick = (subj) => {
+          const list = SYLLABUS.filter(ch => ch.subject === subj)
+            .map(ch => ({ ch, cs: getChapterState(ch.id) }))
+            .filter(({ cs }) => !(cs.concepts && cs.pyq && cs.rev));
+          if (!list.length) return SYLLABUS.find(ch => ch.subject === subj);
+          list.sort((a, b) => {
+            const sc = x => (x.cs.confidence === "weak" ? -4 : 0) + (x.ch.weight === "High" ? -2 : 0) + (x.cs.concepts ? -1 : 0);
+            return sc(a) - sc(b);
+          });
+          return list[0].ch;
+        };
+        const math = pick("Mathematics"), phy = pick("Physics"), chem = pick("Chemistry");
+        const revDue = SYLLABUS.find(ch => { const cs = getChapterState(ch.id); return cs.nextRev && cs.nextRev <= dateISO; }) || math;
+        const existing = state.tasks.filter(t => t.date === dateISO).map(t => t.slot);
+        const blocks = [
+          { slot: "Morning", subject: math.subject, type: "PYQs", title: `${math.title} — 2022–2026 Shift PYQs`, duration: 2, priority: "high" },
+          { slot: "Afternoon", subject: phy.subject, type: "Numerical Drill", title: `${phy.title} — MCQs & Sec B integer Qs`, duration: 2, priority: "high" },
+          { slot: "Evening", subject: chem.subject, type: "Concepts", title: `${chem.title} — NCERT + reaction/formula review`, duration: 1.5, priority: "normal" },
+          { slot: "Night", subject: revDue.subject, type: "Revision", title: `${revDue.title} — spaced revision`, duration: 1, priority: "high" }
+        ];
+        let added = 0;
+        blocks.forEach(b => { if (!existing.includes(b.slot)) { state.tasks.push({ id: uid("t"), date: dateISO, done: false, ...b }); added++; } });
+        saveState();
+        renderActiveTab();
+        showToast(added > 0 ? `Added ${added} balanced PCM study blocks for ${formatNiceDate(dateISO)}.` : "All 4 time slots already have blocks scheduled!");
+      }
+
+      /* ------------------------------------------------------------------
+       * 10. Mock Tests, SVG Charts & Mistake Notebook
+       * ------------------------------------------------------------------ */
+      function renderMocks() {
+        const sorted = [...state.mocks].sort((a, b) => a.date.localeCompare(b.date));
+        const fullOnly = sorted.filter(m => m.type === "Full Syllabus");
+        const base = fullOnly.length ? fullOnly : sorted;
+        document.getElementById("mock-kpi-count").textContent = String(sorted.length);
+        if (base.length) {
+          const scores = base.map(scoreMock);
+          document.getElementById("mock-kpi-best").textContent = `Best: ${Math.max(...scores.map(s => s.total))}/300`;
+          document.getElementById("mock-kpi-avg").textContent = String(Math.round(scores.reduce((a, s) => a + s.total, 0) / scores.length));
+          document.getElementById("mock-kpi-acc").textContent = `${Math.round(scores.reduce((a, s) => a + s.accuracy, 0) / scores.length)}%`;
+          document.getElementById("mock-kpi-neg").textContent = `−${Math.round(scores.reduce((a, s) => a + s.wrong, 0) / scores.length)}`;
+        } else {
+          document.getElementById("mock-kpi-best").textContent = "Best: —";
+          ["mock-kpi-avg", "mock-kpi-acc", "mock-kpi-neg"].forEach(id => document.getElementById(id).textContent = "—");
+        }
+        const isTotal = ui.mockChartMode === "total";
+        document.getElementById("btn-chart-total").className = isTotal ? "text-xs font-medium px-2.5 py-1 rounded-md cursor-pointer bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]" : "text-xs font-medium px-2.5 py-1 rounded-md cursor-pointer text-[var(--muted-foreground)]";
+        document.getElementById("btn-chart-subjects").className = !isTotal ? "text-xs font-medium px-2.5 py-1 rounded-md cursor-pointer bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]" : "text-xs font-medium px-2.5 py-1 rounded-md cursor-pointer text-[var(--muted-foreground)]";
+
+        renderSVGLineChart(document.getElementById("mocks-main-chart"), sorted, ui.mockChartMode, 250);
+        document.getElementById("mocks-chart-legend").innerHTML = isTotal
+          ? `<span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[var(--primary)] inline-block rounded"></span> Total Score (/300)</span>
+             <span class="inline-flex items-center gap-1.5"><span class="w-3 border-t border-dashed border-[var(--success)] inline-block"></span> Target (${state.settings.targetScore})</span>`
+          : SUBJECTS.map(s => `<span class="${subjectClass(s)} inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full subj-dot"></span> ${s} (/100)</span>`).join("");
+
+        const tbody = document.getElementById("mocks-table-body");
+        tbody.innerHTML = sorted.length ? [...sorted].reverse().map(m => {
+          const sc = scoreMock(m);
+          const hit = m.type === "Full Syllabus" && sc.total >= state.settings.targetScore;
+          return `
+            <tr class="table-row-hover transition-colors">
+              <td class="py-2.5 px-4"><div class="font-medium text-xs sm:text-sm">${esc(m.name)}</div><div class="text-xs text-[var(--muted-foreground)] tabular-nums">${formatNiceDate(m.date)} · ${esc(m.type)}</div></td>
+              <td class="py-2.5 px-2 text-right tabular-nums">${sc.p}</td>
+              <td class="py-2.5 px-2 text-right tabular-nums">${sc.c}</td>
+              <td class="py-2.5 px-2 text-right tabular-nums">${sc.m}</td>
+              <td class="py-2.5 px-2 text-right tabular-nums font-semibold ${hit ? "text-[var(--success)]" : ""}">${sc.total}</td>
+              <td class="py-2.5 px-2 text-right tabular-nums text-xs text-[var(--muted-foreground)]">${sc.accuracy}%</td>
+              <td class="py-2.5 px-2 text-right tabular-nums text-xs text-[var(--error)]">−${sc.wrong}</td>
+              <td class="py-2.5 px-4 text-right"><button type="button" data-del-mock="${m.id}" class="btn-ghost text-xs px-2 py-1 rounded cursor-pointer hover:text-[var(--error)]">Delete</button></td>
+            </tr>
+          `;
+        }).join("") : `<tr><td colspan="8" class="py-8 text-center text-xs text-[var(--muted-foreground)]">No mock tests logged yet. Click “+ Log Mock Test” to start tracking.</td></tr>`;
+
+        const reasons = ["Conceptual Gap", "Calculation Slip", "Silly Reading Error", "Formula Forgotten", "Time Pressure"];
+        const counts = {};
+        reasons.forEach(r => counts[r] = 0);
+        state.mistakes.forEach(e => counts[e.reason] = (counts[e.reason] || 0) + 1);
+        const maxCount = Math.max(1, ...Object.values(counts));
+        document.getElementById("mistake-breakdown-bars").innerHTML = reasons.map(r => `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs"><span>${r}</span><span class="tabular-nums text-[var(--muted-foreground)]">${counts[r]}</span></div>
+            <div class="h-1.5 rounded-full bg-[var(--content)] overflow-hidden"><div class="h-full rounded-full error-bar transition-all duration-300" style="width:${Math.round((counts[r] / maxCount) * 100)}%"></div></div>
+          </div>
+        `).join("");
+
+        const mList = document.getElementById("mistake-list");
+        mList.innerHTML = state.mistakes.length ? state.mistakes.map(e => `
+          <div class="flex items-start gap-2.5 p-3 rounded-lg border border-[var(--card-border)] bg-[var(--background)] ${e.fixed ? "opacity-65" : ""}">
+            <input type="checkbox" class="jee-check mt-0.5" data-toggle-mistake="${e.id}" ${e.fixed ? "checked" : ""} aria-label="Mark mistake fixed" />
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap text-xs mb-1">
+                <span class="${subjectClass(e.subject)} subj-badge px-1.5 py-0.5 rounded">${esc(e.subject)}</span>
+                <span class="status-pill-error px-1.5 py-0.5 rounded">${esc(e.reason)}</span>
+                ${e.fixed ? `<span class="status-pill-success px-1.5 py-0.5 rounded">Fixed</span>` : ""}
+              </div>
+              <div class="text-xs sm:text-sm font-medium ${e.fixed ? "line-through text-[var(--muted-foreground)]" : ""}">${esc(e.topic)}</div>
+              ${e.note ? `<p class="text-xs text-[var(--muted-foreground)] mt-0.5">${esc(e.note)}</p>` : ""}
+            </div>
+            <button type="button" data-del-mistake="${e.id}" class="btn-ghost text-xs px-1.5 py-1 rounded cursor-pointer hover:text-[var(--error)]">✕</button>
+          </div>
+        `).join("") : `<div class="surface-subtle p-5 text-center text-xs text-[var(--muted-foreground)]">No mistakes logged yet.</div>`;
+      }
+
+      function renderSVGLineChart(container, mocks, mode, height) {
+        if (!mocks.length) {
+          container.innerHTML = `<div class="surface-subtle py-8 text-center text-xs text-[var(--muted-foreground)]">Log your first mock test to see your score progression curve.</div>`;
+          return;
+        }
+        const W = 680, H = height, padL = 44, padR = 20, padT = 18, padB = 34;
+        const innerW = W - padL - padR, innerH = H - padT - padB;
+        const maxY = mode === "total" ? 300 : 100;
+        const yTicks = mode === "total" ? [0, 75, 150, 225, 300] : [0, 25, 50, 75, 100];
+        const xAt = i => mocks.length === 1 ? padL + innerW / 2 : padL + (i / (mocks.length - 1)) * innerW;
+        const yAt = val => padT + innerH - (Math.max(0, Math.min(maxY, val)) / maxY) * innerH;
+
+        const gridLines = yTicks.map(t => `<line x1="${padL}" y1="${yAt(t)}" x2="${W - padR}" y2="${yAt(t)}" stroke="var(--card-border)" stroke-width="1" /><text x="${padL - 8}" y="${yAt(t) + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="12">${t}</text>`).join("");
+        const xLabels = mocks.map((m, i) => `<text x="${xAt(i)}" y="${H - 10}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">${esc(m.name.replace(/Full (?:Syllabus )?Mock\s*#?/i, "Mock "))}</text>`).join("");
+
+        let seriesSVG = "";
+        if (mode === "total") {
+          const pts = mocks.map((m, i) => ({ x: xAt(i), y: yAt(scoreMock(m).total), sc: scoreMock(m), m }));
+          const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+          const area = `${padL},${padT + innerH} ${poly} ${pts[pts.length - 1].x.toFixed(1)},${padT + innerH}`;
+          const ty = yAt(state.settings.targetScore);
+          seriesSVG = `
+            <line x1="${padL}" y1="${ty}" x2="${W - padR}" y2="${ty}" stroke="var(--success)" stroke-width="1.25" stroke-dasharray="5 5" opacity="0.85" />
+            ${height >= 200 ? `<text x="${padL + 6}" y="${Math.max(padT + 10, ty - 5)}" fill="var(--success)" font-size="12">Target ${state.settings.targetScore}</text>` : ""}
+            <polygon points="${area}" fill="var(--primary)" opacity="0.08" />
+            <polyline points="${poly}" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            ${pts.map(p => `<g><circle cx="${p.x}" cy="${p.y}" r="5" fill="var(--card)" stroke="var(--primary)" stroke-width="2.5"><title>${esc(p.m.name)} (${formatNiceDate(p.m.date)}): ${p.sc.total}/300 · Acc ${p.sc.accuracy}% · P:${p.sc.p} C:${p.sc.c} M:${p.sc.m}</title></circle><text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">${p.sc.total}</text></g>`).join("")}
+          `;
+        } else {
+          const series = [
+            { key: "p", label: "Physics", color: "var(--chart-1)" },
+            { key: "c", label: "Chemistry", color: "var(--chart-2)" },
+            { key: "m", label: "Mathematics", color: "var(--chart-3)" }
+          ];
+          seriesSVG = series.map(sr => {
+            const pts = mocks.map((m, i) => ({ x: xAt(i), y: yAt(scoreMock(m)[sr.key]), v: scoreMock(m)[sr.key], m }));
+            return `<polyline points="${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="none" stroke="${sr.color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />` +
+              pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4" fill="var(--card)" stroke="${sr.color}" stroke-width="2"><title>${sr.label} · ${esc(p.m.name)}: ${p.v}/100</title></circle>`).join("");
+          }).join("");
+        }
+        container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[440px] h-auto" role="img" aria-label="JEE Main mock test score trend chart">${gridLines}${xLabels}${seriesSVG}</svg>`;
+      }
+
+      /* ------------------------------------------------------------------
+       * 11. CBT Focus Timer
+       * ------------------------------------------------------------------ */
+      const RING_C = 2 * Math.PI * 108;
+      function formatClock(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+        return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}` : `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+      }
+      function setTimerMode(mode) {
+        pauseTimer();
+        timer.mode = mode; timer.phase = "focus";
+        const preset = TIMER_PRESETS[mode];
+        timer.totalSec = mode === "custom" ? Math.max(1, Math.min(360, Number(document.getElementById("timer-custom-min").value) || 45)) * 60 : preset.focus;
+        timer.remainingSec = timer.totalSec; timer.elapsedInRunSec = 0;
+        document.querySelectorAll("[data-timer-mode]").forEach(b => b.setAttribute("data-active", b.dataset.timerMode === mode ? "true" : "false"));
+        const cRow = document.getElementById("timer-custom-row");
+        cRow.classList.toggle("hidden", mode !== "custom"); cRow.classList.toggle("flex", mode === "custom");
+        renderTimerDisplay();
+      }
+      function startTimer() {
+        if (timer.running) { pauseTimer(); return; }
+        timer.running = true;
+        document.getElementById("btn-timer-start").textContent = "Pause";
+        timer.intervalId = setInterval(() => {
+          timer.remainingSec -= 1;
+          if (timer.phase === "focus") timer.elapsedInRunSec += 1;
+          if (timer.remainingSec <= 0) completeTimerPhase();
+          else renderTimerDisplay();
+        }, 1000);
+        renderTimerDisplay();
+      }
+      function pauseTimer() {
+        timer.running = false;
+        if (timer.intervalId) { clearInterval(timer.intervalId); timer.intervalId = null; }
+        document.getElementById("btn-timer-start").textContent = "Start";
+        renderTimerLiveBadge();
+      }
+      function logElapsedFocusSession(forceMin = null) {
+        const mins = forceMin !== null ? forceMin : Math.max(1, Math.round(timer.elapsedInRunSec / 60));
+        if (mins < 1 && forceMin === null) return false;
+        const subject = document.getElementById("timer-subject").value;
+        const label = document.getElementById("timer-label").value.trim() || `${TIMER_PRESETS[timer.mode].label} session`;
+        state.sessions.unshift({ id: uid("s"), date: toLocalISO(), subject, label, minutes: mins });
+        timer.elapsedInRunSec = 0;
+        saveState(); renderHeader();
+        if (ui.activeTab === "timer") renderTimerPanel();
+        showToast(`Logged ${mins} min for ${subject}!`);
+        return true;
+      }
+      function completeTimerPhase() {
+        playChime();
+        const preset = TIMER_PRESETS[timer.mode];
+        if (timer.phase === "focus") {
+          logElapsedFocusSession(Math.round(timer.totalSec / 60));
+          if (preset.break > 0) { timer.phase = "break"; timer.totalSec = preset.break; timer.remainingSec = preset.break; pauseTimer(); showToast("Focus done! Take a short break."); }
+          else { timer.remainingSec = timer.totalSec; pauseTimer(); showToast("180-minute JEE CBT simulation finished!"); }
+        } else { timer.phase = "focus"; timer.totalSec = preset.focus; timer.remainingSec = preset.focus; pauseTimer(); showToast("Break over — ready for the next block."); }
+        renderTimerDisplay();
+      }
+      function renderTimerLiveBadge() {
+        const badge = document.getElementById("tab-timer-live");
+        badge.classList.toggle("hidden", !timer.running);
+        if (timer.running) badge.textContent = formatClock(timer.remainingSec);
+      }
+      function renderTimerDisplay() {
+        const preset = TIMER_PRESETS[timer.mode];
+        document.getElementById("timer-display").textContent = formatClock(timer.remainingSec);
+        document.getElementById("timer-phase-label").textContent = timer.phase === "break" ? "Break Time" : preset.label;
+        const pacer = document.getElementById("timer-pacer-label");
+        if (timer.phase === "focus" && preset.totalQ > 0) {
+          const perQ = timer.totalSec / preset.totalQ;
+          const qNum = Math.min(preset.totalQ, Math.floor((timer.totalSec - timer.remainingSec) / perQ) + 1);
+          pacer.textContent = `CBT Pace: Q${qNum} / ${preset.totalQ} (~2.4 min/Q)`;
+        } else {
+          pacer.textContent = timer.phase === "break" ? "Rest eyes & hydrate" : `${Math.round(timer.totalSec / 60)} min block`;
+        }
+        const ratio = timer.totalSec > 0 ? Math.max(0, Math.min(1, timer.remainingSec / timer.totalSec)) : 0;
+        const ring = document.getElementById("timer-ring-progress");
+        ring.style.strokeDashoffset = String(RING_C * (1 - ratio));
+        ring.style.stroke = timer.phase === "break" ? "var(--success)" : "var(--primary)";
+        renderTimerLiveBadge();
+      }
+      function renderTimerPanel() {
+        renderTimerDisplay();
+        const today = toLocalISO();
+        const todaySessions = state.sessions.filter(s => s.date === today);
+        const totalMin = todaySessions.reduce((a, s) => a + Number(s.minutes || 0), 0);
+        const hrs = Math.floor(totalMin / 60), rem = totalMin % 60;
+        document.getElementById("timer-today-total").textContent = hrs > 0 ? `${hrs}h ${rem}m logged today` : `${rem} min logged today`;
+        const splitMap = {};
+        todaySessions.forEach(s => splitMap[s.subject] = (splitMap[s.subject] || 0) + Number(s.minutes || 0));
+        const entries = Object.entries(splitMap).sort((a, b) => b[1] - a[1]);
+        document.getElementById("timer-subject-split").innerHTML = entries.length ? entries.map(([subj, min]) => `
+          <div class="${subjectClass(subj)} space-y-1">
+            <div class="flex justify-between text-xs"><span>${esc(subj)}</span><span class="tabular-nums text-[var(--muted-foreground)]">${min}m</span></div>
+            <div class="h-1.5 rounded-full bg-[var(--content)] overflow-hidden"><div class="h-full rounded-full subj-bar" style="width:${Math.round((min / Math.max(1, totalMin)) * 100)}%"></div></div>
+          </div>
+        `).join("") : `<p class="text-xs text-[var(--muted-foreground)]">Start a timer or log offline study time to track PCM balance.</p>`;
+        document.getElementById("timer-session-list").innerHTML = todaySessions.length ? todaySessions.map(s => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] text-xs">
+            <div class="min-w-0"><div class="font-medium truncate">${esc(s.label)}</div><span class="${subjectClass(s.subject)} subj-badge inline-block px-1.5 py-0.5 rounded mt-1">${esc(s.subject)}</span></div>
+            <div class="flex items-center gap-2 shrink-0"><span class="tabular-nums font-semibold">${s.minutes}m</span><button type="button" data-del-session="${s.id}" class="btn-ghost px-1.5 py-0.5 rounded cursor-pointer hover:text-[var(--error)]">✕</button></div>
+          </div>
+        `).join("") : `<p class="text-xs text-[var(--muted-foreground)] text-center py-4">No sessions logged today yet.</p>`;
+      }
+
+      /* ------------------------------------------------------------------
+       * 12. Modals & Event Wiring
+       * ------------------------------------------------------------------ */
+      function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+      function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+      function openChapterModal(chapterId) {
+        const ch = SYLLABUS.find(c => c.id === chapterId);
+        if (!ch) return;
+        ui.editingChapterId = chapterId;
+        const cs = getChapterState(chapterId);
+        document.getElementById("modal-chapter-badges").innerHTML = `
+          <span class="${subjectClass(ch.subject)} subj-badge text-xs px-1.5 py-0.5 rounded">${ch.subject}</span>
+          <span class="status-pill-muted text-xs px-1.5 py-0.5 rounded">Class ${ch.cls}</span>
+          <span class="${weightPill(ch.weight)} text-xs px-1.5 py-0.5 rounded">${ch.weight} · ~${ch.estQ} Qs</span>
+        `;
+        document.getElementById("modal-chapter-title").textContent = ch.title;
+        document.getElementById("modal-chapter-sub").textContent = `Unit: ${ch.unit}`;
+        document.getElementById("mc-concepts").checked = cs.concepts;
+        document.getElementById("mc-pyq").checked = cs.pyq;
+        document.getElementById("mc-rev").checked = cs.rev;
+        document.getElementById("mc-confidence").value = cs.confidence;
+        document.getElementById("mc-next-rev").value = cs.nextRev || "";
+        document.getElementById("mc-notes").value = cs.notes || "";
+        openModal("modal-chapter");
+      }
+      function openTaskModal(opts = {}) {
+        const editing = opts.editId ? state.tasks.find(t => t.id === opts.editId) : null;
+        document.getElementById("modal-task-title").textContent = editing ? "Edit Study Block" : "Add Study Block";
+        document.getElementById("task-edit-id").value = editing ? editing.id : "";
+        document.getElementById("task-title").value = editing ? editing.title : "";
+        document.getElementById("task-date").value = editing ? editing.date : (opts.date || ui.selectedDate || toLocalISO());
+        document.getElementById("task-slot").value = editing ? editing.slot : (opts.slot || "Morning");
+        document.getElementById("task-subject").value = editing ? editing.subject : "Mathematics";
+        document.getElementById("task-type").value = editing ? editing.type : "PYQs";
+        document.getElementById("task-duration").value = editing ? editing.duration : 1.5;
+        document.getElementById("task-priority").value = editing ? editing.priority : "normal";
+        openModal("modal-task");
+      }
+      function buildMockSubjectInputs() {
+        document.getElementById("mock-subject-inputs").innerHTML = SUBJECTS.map(s => {
+          const k = s.toLowerCase()[0];
+          return `
+            <div class="grid grid-cols-4 gap-2 items-center text-xs">
+              <span class="${subjectClass(s)} flex items-center gap-1.5 font-medium"><span class="w-2 h-2 rounded-full subj-dot"></span> ${s}</span>
+              <input type="number" min="0" max="25" value="0" id="mock-${k}-c" data-mock-calc class="form-input px-2 py-1.5 text-center tabular-nums" aria-label="${s} correct" />
+              <input type="number" min="0" max="25" value="0" id="mock-${k}-w" data-mock-calc class="form-input px-2 py-1.5 text-center tabular-nums" aria-label="${s} wrong" />
+              <span id="mock-${k}-score" class="text-right font-semibold tabular-nums">0</span>
+            </div>
+          `;
+        }).join("");
+      }
+      function updateMockLiveTotal() {
+        const err = document.getElementById("mock-error-msg");
+        let tot = 0, totC = 0, totW = 0, invalid = "";
+        SUBJECTS.forEach(s => {
+          const k = s.toLowerCase()[0];
+          const c = Math.max(0, Number(document.getElementById(`mock-${k}-c`).value) || 0);
+          const w = Math.max(0, Number(document.getElementById(`mock-${k}-w`).value) || 0);
+          if (c + w > 25) invalid = `${s} cannot exceed 25 questions (${c} + ${w} = ${c + w}).`;
+          const score = c * 4 - w;
+          document.getElementById(`mock-${k}-score`).textContent = String(score);
+          tot += score; totC += c; totW += w;
+        });
+        const att = totC + totW;
+        document.getElementById("mock-live-summary").textContent = `Attempted: ${att} / 75 · Acc: ${att > 0 ? Math.round((totC / att) * 100) + "%" : "—"}`;
+        document.getElementById("mock-live-total").textContent = `${tot} / 300`;
+        err.textContent = invalid; err.classList.toggle("hidden", !invalid);
+        return !invalid;
+      }
+      function openMockModal() {
+        document.getElementById("mock-name").value = `Full Mock #${state.mocks.length + 1}`;
+        document.getElementById("mock-date").value = toLocalISO();
+        document.getElementById("mock-type").value = "Full Syllabus";
+        buildMockSubjectInputs(); updateMockLiveTotal(); openModal("modal-mock");
+      }
+      function openSettingsModal() {
+        document.getElementById("set-exam-label").value = state.settings.examLabel;
+        document.getElementById("set-exam-date").value = state.settings.examDate;
+        document.getElementById("set-target-score").value = state.settings.targetScore;
+        document.getElementById("set-daily-hours").value = state.settings.dailyHours;
+        document.getElementById("storage-status-note").textContent = storageAvailable
+          ? "Changes save automatically in your browser. Export JSON anytime for an offline backup."
+          : "Browser storage is restricted in this preview — use Export JSON to save offline.";
+        openModal("modal-settings");
+      }
+
+      function bindEvents() {
+        document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+        document.getElementById("btn-open-settings").addEventListener("click", openSettingsModal);
+        document.getElementById("btn-edit-exam-top").addEventListener("click", openSettingsModal);
+        document.getElementById("btn-banner-fresh").addEventListener("click", () => { state = createBlankState(); saveState(); renderActiveTab(); showToast("Reset to a fresh blank JEE plan (0%)."); });
+        document.getElementById("btn-banner-dismiss").addEventListener("click", () => { state.bannerDismissed = true; saveState(); renderHeader(); });
+        document.getElementById("btn-overview-autoplan").addEventListener("click", () => autoPlanDay(toLocalISO()));
+
+        document.getElementById("syllabus-search").addEventListener("input", e => { ui.filters.search = e.target.value; renderSyllabus(); });
+        document.querySelectorAll("[data-filter-subject]").forEach(btn => btn.addEventListener("click", () => { ui.filters.subject = btn.dataset.filterSubject; renderSyllabus(); }));
+        ["filter-class", "filter-weight", "filter-status", "filter-confidence"].forEach(id => {
+          document.getElementById(id).addEventListener("change", e => {
+            ui.filters[id === "filter-class" ? "cls" : id.replace("filter-", "")] = e.target.value;
+            renderSyllabus();
+          });
+        });
+        document.getElementById("btn-clear-syllabus-filters").addEventListener("click", () => {
+          ui.filters = { search: "", subject: "All", cls: "All", weight: "All", status: "All", confidence: "All" };
+          document.getElementById("syllabus-search").value = "";
+          ["filter-class", "filter-weight", "filter-status", "filter-confidence"].forEach(id => document.getElementById(id).value = "All");
+          renderSyllabus();
+        });
+        document.getElementById("btn-toggle-syllabus-filters").addEventListener("click", () => {
+          const d = document.getElementById("syllabus-filters-drawer");
+          d.classList.toggle("hidden"); d.classList.toggle("flex");
+        });
+
+        document.getElementById("btn-view-daily").addEventListener("click", () => { ui.plannerView = "daily"; renderPlanner(); });
+        document.getElementById("btn-view-weekly").addEventListener("click", () => { ui.plannerView = "weekly"; renderPlanner(); });
+        document.getElementById("planner-date-input").addEventListener("change", e => { if (e.target.value) { ui.selectedDate = e.target.value; renderPlanner(); } });
+        document.getElementById("btn-date-prev").addEventListener("click", () => { ui.selectedDate = addDaysISO(ui.selectedDate, ui.plannerView === "weekly" ? -7 : -1); renderPlanner(); });
+        document.getElementById("btn-date-next").addEventListener("click", () => { ui.selectedDate = addDaysISO(ui.selectedDate, ui.plannerView === "weekly" ? 7 : 1); renderPlanner(); });
+        document.getElementById("btn-date-today").addEventListener("click", () => { ui.selectedDate = toLocalISO(); renderPlanner(); });
+        document.getElementById("btn-planner-autoplan").addEventListener("click", () => autoPlanDay(ui.selectedDate));
+        document.getElementById("btn-open-add-task").addEventListener("click", () => openTaskModal({ date: ui.selectedDate }));
+
+        document.getElementById("btn-chart-total").addEventListener("click", () => { ui.mockChartMode = "total"; renderMocks(); });
+        document.getElementById("btn-chart-subjects").addEventListener("click", () => { ui.mockChartMode = "subjects"; renderMocks(); });
+        document.getElementById("btn-open-log-mock").addEventListener("click", openMockModal);
+        document.getElementById("btn-open-add-mistake").addEventListener("click", () => { document.getElementById("mistake-topic").value = ""; document.getElementById("mistake-note").value = ""; openModal("modal-mistake"); });
+
+        document.querySelectorAll("[data-timer-mode]").forEach(btn => btn.addEventListener("click", () => setTimerMode(btn.dataset.timerMode)));
+        document.getElementById("btn-apply-custom-timer").addEventListener("click", () => setTimerMode("custom"));
+        document.getElementById("btn-timer-start").addEventListener("click", startTimer);
+        document.getElementById("btn-timer-reset").addEventListener("click", () => { pauseTimer(); timer.phase = "focus"; timer.remainingSec = timer.totalSec; timer.elapsedInRunSec = 0; renderTimerDisplay(); });
+        document.getElementById("btn-timer-log-now").addEventListener("click", () => {
+          if (!logElapsedFocusSession()) showToast("Run the timer for at least 1 minute first (or use + Log Offline).");
+          else { pauseTimer(); timer.remainingSec = timer.totalSec; renderTimerDisplay(); }
+        });
+        document.getElementById("btn-timer-mute").addEventListener("click", () => {
+          timer.muted = !timer.muted;
+          document.getElementById("timer-sound-label").textContent = timer.muted ? "Sound: Off" : "Sound: On";
+          document.getElementById("btn-timer-mute").setAttribute("aria-pressed", String(timer.muted));
+        });
+        document.getElementById("btn-manual-log-session").addEventListener("click", () => openModal("modal-session"));
+
+        document.querySelectorAll("[data-quick-rev]").forEach(btn => btn.addEventListener("click", () => {
+          document.getElementById("mc-next-rev").value = addDaysISO(toLocalISO(), Number(btn.dataset.quickRev));
+        }));
+        document.getElementById("btn-mc-save").addEventListener("click", () => {
+          if (!ui.editingChapterId) return;
+          state.chapters[ui.editingChapterId] = {
+            concepts: document.getElementById("mc-concepts").checked,
+            pyq: document.getElementById("mc-pyq").checked,
+            rev: document.getElementById("mc-rev").checked,
+            confidence: document.getElementById("mc-confidence").value,
+            nextRev: document.getElementById("mc-next-rev").value,
+            notes: document.getElementById("mc-notes").value.trim()
+          };
+          saveState(); closeModal("modal-chapter"); renderActiveTab(); showToast("Chapter updated.");
+        });
+        document.getElementById("btn-mc-add-to-today").addEventListener("click", () => {
+          const ch = SYLLABUS.find(c => c.id === ui.editingChapterId);
+          if (!ch) return;
+          state.tasks.push({ id: uid("t"), date: toLocalISO(), slot: "Evening", subject: ch.subject, type: "Revision", title: `${ch.title} — revision & PYQ check`, duration: 1.5, priority: "high", done: false });
+          saveState(); closeModal("modal-chapter"); renderHeader(); showToast(`Added "${ch.title}" to today's schedule.`);
+        });
+
+        document.getElementById("form-task").addEventListener("submit", e => {
+          e.preventDefault();
+          const editId = document.getElementById("task-edit-id").value;
+          const payload = {
+            title: document.getElementById("task-title").value.trim(),
+            date: document.getElementById("task-date").value,
+            slot: document.getElementById("task-slot").value,
+            subject: document.getElementById("task-subject").value,
+            type: document.getElementById("task-type").value,
+            duration: Math.max(0.25, Number(document.getElementById("task-duration").value) || 1),
+            priority: document.getElementById("task-priority").value
+          };
+          if (editId) { const i = state.tasks.findIndex(t => t.id === editId); if (i >= 0) state.tasks[i] = { ...state.tasks[i], ...payload }; }
+          else state.tasks.push({ id: uid("t"), done: false, ...payload });
+          saveState(); closeModal("modal-task"); ui.selectedDate = payload.date; renderActiveTab(); showToast(editId ? "Study block updated." : "Study block added.");
+        });
+
+        document.getElementById("modal-mock").addEventListener("input", e => { if (e.target.matches("[data-mock-calc]")) updateMockLiveTotal(); });
+        document.getElementById("form-mock").addEventListener("submit", e => {
+          e.preventDefault();
+          if (!updateMockLiveTotal()) return;
+          const pair = k => ({ c: Math.max(0, Number(document.getElementById(`mock-${k}-c`).value) || 0), w: Math.max(0, Number(document.getElementById(`mock-${k}-w`).value) || 0) });
+          state.mocks.push({ id: uid("m"), name: document.getElementById("mock-name").value.trim(), date: document.getElementById("mock-date").value, type: document.getElementById("mock-type").value, p: pair("p"), c: pair("c"), m: pair("m") });
+          saveState(); closeModal("modal-mock"); renderActiveTab(); showToast("Mock test logged!");
+        });
+
+        document.getElementById("form-mistake").addEventListener("submit", e => {
+          e.preventDefault();
+          state.mistakes.unshift({ id: uid("e"), subject: document.getElementById("mistake-subject").value, reason: document.getElementById("mistake-reason").value, topic: document.getElementById("mistake-topic").value.trim(), note: document.getElementById("mistake-note").value.trim(), fixed: false });
+          saveState(); closeModal("modal-mistake"); renderMocks(); showToast("Mistake added to notebook.");
+        });
+
+        document.getElementById("form-session").addEventListener("submit", e => {
+          e.preventDefault();
+          const mins = Math.max(5, Number(document.getElementById("session-minutes").value) || 30);
+          const subj = document.getElementById("session-subject").value;
+          state.sessions.unshift({ id: uid("s"), date: toLocalISO(), subject: subj, label: document.getElementById("session-label").value.trim() || "Offline study block", minutes: mins });
+          saveState(); closeModal("modal-session"); renderTimerPanel(); renderHeader(); showToast(`Logged ${mins} min for ${subj}.`);
+        });
+
+        document.getElementById("form-settings").addEventListener("submit", e => {
+          e.preventDefault();
+          state.settings.examLabel = document.getElementById("set-exam-label").value.trim() || "April 2027 Attempt";
+          state.settings.examDate = document.getElementById("set-exam-date").value;
+          state.settings.targetScore = Math.max(60, Math.min(300, Number(document.getElementById("set-target-score").value) || 240));
+          state.settings.dailyHours = Math.max(1, Math.min(16, Number(document.getElementById("set-daily-hours").value) || 8));
+          saveState(); closeModal("modal-settings"); renderActiveTab(); showToast("Settings saved.");
+        });
+
+        document.getElementById("btn-export-json").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a"); a.href = url; a.download = `jee-april-study-plan-${toLocalISO()}.json`;
+          document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+          showToast("Exported JSON backup.");
+        });
+        document.getElementById("input-import-json").addEventListener("change", e => {
+          const file = e.target.files?.[0]; if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (!parsed || !parsed.settings || !parsed.chapters) throw new Error("Invalid format");
+              state = parsed; saveState(); closeModal("modal-settings"); renderActiveTab(); showToast("Study plan imported!");
+            } catch (err) { showToast("Could not import JSON — invalid planner backup file."); }
+          };
+          reader.readAsText(file); e.target.value = "";
+        });
+        document.getElementById("btn-restore-sample").addEventListener("click", () => { state = createSampleState(); saveState(); closeModal("modal-settings"); renderActiveTab(); showToast("Loaded sample JEE April progress."); });
+        document.getElementById("btn-reset-blank").addEventListener("click", () => { state = createBlankState(); saveState(); closeModal("modal-settings"); renderActiveTab(); showToast("Plan reset to blank (0%)."); });
+
+        document.body.addEventListener("click", e => {
+          const target = e.target.closest("button, [data-close-modal]");
+          if (!target) { if (e.target.classList.contains("modal-backdrop")) e.target.classList.add("hidden"); return; }
+          if (target.dataset.closeModal) closeModal(target.dataset.closeModal);
+          else if (target.dataset.gotoTab) switchTab(target.dataset.gotoTab);
+          else if (target.dataset.action === "quick-add-task") openTaskModal({ date: toLocalISO() });
+          else if (target.dataset.action === "quick-log-mock") openMockModal();
+          else if (target.dataset.openChapter) openChapterModal(target.dataset.openChapter);
+          else if (target.dataset.addSlot) openTaskModal({ date: ui.selectedDate, slot: target.dataset.addSlot });
+          else if (target.dataset.editTask) openTaskModal({ editId: target.dataset.editTask });
+          else if (target.dataset.delTask) { state.tasks = state.tasks.filter(t => t.id !== target.dataset.delTask); saveState(); renderActiveTab(); showToast("Study block deleted."); }
+          else if (target.dataset.jumpDate) { ui.selectedDate = target.dataset.jumpDate; ui.plannerView = "daily"; renderPlanner(); }
+          else if (target.dataset.delMock) { state.mocks = state.mocks.filter(m => m.id !== target.dataset.delMock); saveState(); renderActiveTab(); showToast("Mock test deleted."); }
+          else if (target.dataset.delMistake) { state.mistakes = state.mistakes.filter(m => m.id !== target.dataset.delMistake); saveState(); renderMocks(); }
+          else if (target.dataset.delSession) { state.sessions = state.sessions.filter(s => s.id !== target.dataset.delSession); saveState(); renderTimerPanel(); renderHeader(); }
+        });
+
+        document.body.addEventListener("change", e => {
+          const el = e.target;
+          if (el.dataset.chCheck) {
+            const id = el.dataset.chCheck;
+            if (!state.chapters[id]) state.chapters[id] = { concepts: false, pyq: false, rev: false, confidence: "none", notes: "", nextRev: "" };
+            state.chapters[id][el.dataset.field] = el.checked;
+            saveState(); renderHeader(); renderSyllabus();
+          } else if (el.dataset.chConf) {
+            const id = el.dataset.chConf;
+            if (!state.chapters[id]) state.chapters[id] = { concepts: false, pyq: false, rev: false, confidence: "none", notes: "", nextRev: "" };
+            state.chapters[id].confidence = el.value;
+            saveState(); renderHeader();
+          } else if (el.dataset.toggleTask) {
+            const t = state.tasks.find(x => x.id === el.dataset.toggleTask);
+            if (t) { t.done = el.checked; saveState(); renderActiveTab(); }
+          } else if (el.dataset.toggleMistake) {
+            const m = state.mistakes.find(x => x.id === el.dataset.toggleMistake);
+            if (m) { m.fixed = el.checked; saveState(); renderMocks(); }
+          }
+        });
+
+        document.addEventListener("keydown", e => {
+          if (e.key === "Escape") document.querySelectorAll(".modal-backdrop:not(.hidden)").forEach(m => m.classList.add("hidden"));
+        });
+      }
+
+      function initTheme() {
+        const key = "jee_planner_theme_v1";
+        const btn = document.getElementById("btn-theme-toggle");
+        const label = document.getElementById("theme-toggle-label");
+        const isDark = () => {
+          const ex = document.documentElement.getAttribute("data-theme");
+          if (ex) return ex === "dark";
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        };
+        const sync = () => { if (label) label.textContent = isDark() ? "Light" : "Dark"; };
+        try {
+          const saved = window.localStorage.getItem(key);
+          if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
+        } catch (e) {}
+        sync();
+        btn?.addEventListener("click", () => {
+          const next = isDark() ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { window.localStorage.setItem(key, next); } catch (e) {}
+          sync();
+        });
+      }
+
+      initTheme();
+      bindEvents();
+      setTimerMode("pomodoro");
+      renderActiveTab();
+    })();
+  </script>
+</body>
+</html>
